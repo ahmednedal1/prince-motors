@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   PRINCE MOTORS — LUXURY 70 / 20 / 10 BRAND SYSTEM
+   Exact pigments sampled from prince motors logo.jpeg:
+     70% Luminous White & Porcelain (#FFFFFF / #F7F9F7)
+     20% Prince British Racing Green (#023016 / #01210F / #064B24)
+     10% Prince Royal Burnished Gold (#B08831 / #C9A043 / #8F6C23)
+   ============================================================================ */
+
+@theme inline {
+  --color-pm-white: #ffffff;
+  --color-pm-porcelain: #f7f9f7;
+  --color-pm-pearl: #eff3f0;
+  --color-pm-border: #e1e8e3;
+  --color-pm-border-strong: #c8d4cc;
+
+  --color-pm-green: #023016;
+  --color-pm-green-deep: #01210f;
+  --color-pm-green-rich: #064b24;
+  --color-pm-green-soft: #e9f1ec;
+
+  --color-pm-gold: #b08831;
+  --color-pm-gold-bright: #c9a043;
+  --color-pm-gold-deep: #8f6c23;
+  --color-pm-gold-soft: #fbf6e9;
+
+  --color-pm-ink: #0a1d12;
+  --color-pm-ink-muted: #43574b;
+  --color-pm-ink-subtle: #6b7d72;
+
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+:root {
+  --pm-white: #ffffff;
+  --pm-porcelain: #f7f9f7;
+  --pm-pearl: #eff3f0;
+  --pm-border: #e1e8e3;
+  --pm-green: #023016;
+  --pm-green-deep: #01210f;
+  --pm-green-rich: #064b24;
+  --pm-gold: #b08831;
+  --pm-gold-bright: #c9a043;
+  --pm-gold-soft: #fbf6e9;
+  --pm-ink: #0a1d12;
+  --pm-ink-muted: #43574b;
+  --pm-ink-subtle: #6b7d72;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: #0a1d12;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0a1d12;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Luxury tabular numbers for all automotive pricing & payment displays */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial hairline architectural grid subtly visible in white showroom hero */
+.pm-studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(2, 48, 22, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 48, 22, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Signature Burnished Gold Luxury Shimmer */
+.pm-gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #b08831 0%,
+    #c9a043 38%,
+    #e2c069 50%,
+    #c9a043 62%,
+    #9f7825 100%
+  );
+  background-size: 220% 100%;
+  transition: background-position 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease, box-shadow 0.25s ease;
+}
+.pm-gold-shimmer:hover {
+  background-position: 100% 0%;
+  box-shadow: 0 14px 32px rgba(176, 136, 49, 0.38);
+}
+
+/* Deep British Racing Green gradient used strictly for 20% authority accents */
+.pm-emerald-gradient {
+  background: linear-gradient(155deg, #023016 0%, #033d1d 55%, #064b24 100%);
+}
+
+/* Subtle gold hairline divider */
+.pm-gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(176, 136, 49, 0.55) 25%,
+    rgba(176, 136, 49, 0.85) 50%,
+    rgba(176, 136, 49, 0.55) 75%,
+    transparent 100%
+  );
+}
+
+/* Custom luxury range slider styling */
+input[type="range"].pm-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #e1e8e3;
+  outline: none;
+}
+
+input[type="range"].pm-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #023016;
+  border: 2.5px solid #b08831;
+  box-shadow: 0 3px 10px rgba(2, 48, 22, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"].pm-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 4px 14px rgba(176, 136, 49, 0.45);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7f9f7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c8d4cc;
+  border-radius: 999px;
+  border: 2px solid #f7f9f7;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #023016;
+}
