@@ -9,6 +9,39 @@ insert into public.vehicles (
   badges, images, description, model_3d_style
 ) values
 (
+  '2024-ford-f-150-raptor-4x4-supercrew', 'PM-4001', '1FTFW1RG9RFA48210', 2024, 'Ford', 'F-150 Raptor',
+  '4x4 SuperCrew | 3.5L High-Output EcoBoost | FOX Live Valve', 'Truck',
+  84990, 89500, 12800, 'Oxford White', '#F3F5F3', 'Black Recaro Leather',
+  '10-Speed SelectShift Automatic', '4x4', '3.5L High-Output Twin-Turbo EcoBoost V6 (450 HP)', 'Gasoline', '4-door', '6 Cylinder',
+  true, 'available', true, true, true,
+  '["F-SERIES FLAGSHIP","RAPTOR 4X4","CLEAN CARFAX","LOW KM"]'::jsonb,
+  '["/images/vehicles/ford-f150-raptor.jpg","/images/vehicles/ford-f150-interior.jpg","/images/vehicles/ford-f150-raptor-r.jpg"]'::jsonb,
+  'Showroom-condition 2024 Ford F-150 Raptor 4x4 SuperCrew in Oxford White featuring FOX Live Valve internal bypass shocks, 37-inch tires, SYNC 4, and clean Ontario CARFAX.',
+  'truck'
+),
+(
+  '2024-ford-f-250-super-duty-king-ranch-diesel', 'PM-4004', '1FT8W2BT5RED62901', 2024, 'Ford', 'Super Duty King Ranch',
+  '4x4 Crew Cab | 6.7L Power Stroke Turbo Diesel | 40,000 lb Rating', 'Truck',
+  89900, 94900, 18400, 'Oxford White Pearl', '#F4F5F2', 'Java Kingsville Leather',
+  'TorqShift 10-Speed Automatic', '4x4', '6.7L High-Output Power Stroke V8 Turbo Diesel', 'Diesel', '4-door', '8 Cylinder',
+  true, 'available', true, true, true,
+  '["SUPER DUTY","6.7L DIESEL","KING RANCH","CLEAN CARFAX"]'::jsonb,
+  '["/images/vehicles/ford-super-duty.jpg","/images/vehicles/ford-f150-interior.jpg","/images/vehicles/ford-f250-tremor.jpg"]'::jsonb,
+  'Commanding 2024 Ford Super Duty King Ranch 4x4 powered by the 6.7L Power Stroke V8 Turbo Diesel with Pro Trailer Backup Assist and Kingsville leather.',
+  'truck'
+),
+(
+  '2024-ford-f-150-lightning-platinum-awd', 'PM-4008', '1FT6W1EV4RWG19422', 2024, 'Ford', 'F-150 Lightning',
+  'Platinum Extended Range AWD | 580 HP | 15.5 Portrait Screen', 'Truck',
+  64990, 69990, 16100, 'Atlas Blue Metallic', '#1E4B8A', 'Space Gray Nirvana Leather',
+  'Single-Speed Automatic', 'Dual Motor AWD', 'Dual Electric Motors (580 HP / 775 lb-ft)', 'Electric', '4-door', 'Electric',
+  true, 'available', true, true, true,
+  '["ALL-ELECTRIC","F-SERIES EV","ONE OWNER","CLEAN CARFAX"]'::jsonb,
+  '["/images/vehicles/ford-f150-lightning.jpg","/images/vehicles/ford-f150-interior.jpg","/images/vehicles/ford-f150-raptor.jpg"]'::jsonb,
+  'Zero-emission flagship pickup: 2024 Ford F-150 Lightning Extended Range with 580 hp, Mega Power Frunk, 9.6kW Pro Power Onboard, and BlueCruise.',
+  'truck'
+),
+(
   '2024-mercedes-benz-glc-300-4matic', 'PM-4012', 'W1NKM4HB9RF148290', 2024, 'Mercedes-Benz', 'GLC 300',
   '4MATIC AMG Line | Panoramic Roof | Clean Carfax', 'SUV / Crossover',
   49990, 52990, 21450, 'Obsidian Black', '#151817', 'Sienna Brown Leather',

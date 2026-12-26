@@ -19,7 +19,8 @@ import {
 } from "lucide-react";
 import type { Review, Vehicle } from "@/types/vehicle";
 import { DEALERSHIP } from "@/lib/dealership";
-import { ShowroomStageWrapper } from "@/components/three/ShowroomStageWrapper";
+import { FSeriesCinemaIntro } from "@/components/hero/FSeriesCinemaIntro";
+import { FSeriesModelsShowcase } from "@/components/home/FSeriesModelsShowcase";
 import { VehicleCard } from "@/components/vehicles/VehicleCard";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -31,6 +32,7 @@ interface HomeClientProps {
 
 type HomeFilterKey =
   | "all"
+  | "fseries"
   | "suv"
   | "sedan"
   | "coupe"
@@ -40,6 +42,7 @@ type HomeFilterKey =
 
 const FEATURED_FILTERS: { key: HomeFilterKey; label: string }[] = [
   { key: "all", label: "All" },
+  { key: "fseries", label: "Ford F-Series" },
   { key: "suv", label: "SUVs" },
   { key: "sedan", label: "Sedans" },
   { key: "coupe", label: "Coupes" },
@@ -49,10 +52,10 @@ const FEATURED_FILTERS: { key: HomeFilterKey; label: string }[] = [
 ];
 
 const HERO_CHIPS = [
+  { label: "Ford F-Series", href: "/vehicles?make=Ford" },
   { label: "Shop all", href: "/vehicles" },
   { label: "SUVs", href: "/vehicles?bodyStyle=SUV+%2F+Crossover" },
   { label: "Sedans", href: "/vehicles?bodyStyle=Sedan" },
-  { label: "Coupes", href: "/vehicles?bodyStyle=Coupe" },
   { label: "Under $25k", href: "/vehicles?maxPrice=25000" },
   { label: "Low mileage", href: "/vehicles?maxMileage=30000" },
 ];
@@ -108,6 +111,8 @@ export function HomeClient({
       }
 
       switch (activeFilter) {
+        case "fseries":
+          return v.make === "Ford" || v.bodyStyle === "Truck";
         case "suv":
           return v.bodyStyle === "SUV / Crossover";
         case "sedan":
@@ -258,19 +263,14 @@ export function HomeClient({
             </motion.div>
           </div>
 
-          {/* Interactive Real-Time 3D Showroom Centerpiece */}
+          {/* Ford F-Series & Prince Motors Multi-Scene Intro Cinema Reel */}
           <motion.div
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-10 max-w-5xl"
+            transition={{ duration: 0.75, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto mt-10 max-w-6xl"
           >
-            <ShowroomStageWrapper
-              initialPaintHex="#023016"
-              initialBodyStyle="suv"
-              allowSilhouetteSwitch
-              badgeLabel="Prince Motors 3D Studio • Drag to Orbit 360° & Customize Finish"
-            />
+            <FSeriesCinemaIntro />
           </motion.div>
         </div>
 
@@ -329,6 +329,34 @@ export function HomeClient({
           </div>
         </div>
       </section>
+
+      {/* Ford.com-style White Section Anchor Strip */}
+      <div className="border-b border-[#e1e8e3] bg-white">
+        <div className="mx-auto flex max-w-[1320px] items-center gap-6 overflow-x-auto px-4 py-3.5 text-xs font-bold tracking-wide text-[#43574b] sm:px-6 lg:px-8">
+          {[
+            { label: "F-Series Lineup", href: "#f-series" },
+            { label: "Featured Inventory", href: "#inventory" },
+            { label: "Why Prince Motors", href: "#why-prince" },
+            { label: "Financing", href: "#financing-split" },
+            { label: "Visit Showroom", href: "#visit-showroom" },
+          ].map((item, idx) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={`shrink-0 border-b-2 pb-1 transition ${
+                idx === 0
+                  ? "border-[#b08831] text-[#023016]"
+                  : "border-transparent hover:border-[#b08831] hover:text-[#023016]"
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* FORD F-SERIES® 2-UP EXPANDABLE + 3-UP CAPABILITY SHOWCASE */}
+      <FSeriesModelsShowcase />
 
       {/* ====================================================================
           SECTION 2: FEATURED INVENTORY (70% WHITE-FAMILY #F7F9F7 + INSTANT FILTERS)
@@ -465,7 +493,7 @@ export function HomeClient({
       {/* ====================================================================
           SECTION 3: WHY DRIVERS CHOOSE PRINCE MOTORS (20% DEEP LOGO GREEN BAND)
          ==================================================================== */}
-      <section className="pm-emerald-gradient relative overflow-hidden py-20 text-white sm:py-24">
+      <section id="why-prince" className="pm-emerald-gradient relative overflow-hidden py-20 text-white sm:py-24">
         <div
           aria-hidden
           className="pointer-events-none absolute right-[-60px] top-[-60px] h-96 w-96 rounded-full bg-[#b08831]/12 blur-3xl"
@@ -534,7 +562,7 @@ export function HomeClient({
       {/* ====================================================================
           SECTION 4: GET APPROVED TODAY — SPLIT SECTION (70% WHITE + EMERALD CARD)
          ==================================================================== */}
-      <section className="bg-white py-20 sm:py-24">
+      <section id="financing-split" className="bg-white py-20 sm:py-24">
         <div className="mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <Reveal className="lg:col-span-6">
             <span className="text-[11.5px] font-bold tracking-[0.18em] text-[#b08831] uppercase">
@@ -783,7 +811,7 @@ export function HomeClient({
       {/* ====================================================================
           SECTION 7: VISIT PRINCE MOTORS & CLEAN Z-INDEX-SAFE MAP
          ==================================================================== */}
-      <section className="border-t border-[#e1e8e3] bg-[#f7f9f7] py-20 sm:py-24">
+      <section id="visit-showroom" className="border-t border-[#e1e8e3] bg-[#f7f9f7] py-20 sm:py-24">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-xl">

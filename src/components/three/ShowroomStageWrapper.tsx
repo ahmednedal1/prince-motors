@@ -1,43 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
-import dynamic from "next/dynamic";
-import { Lightbulb, RotateCw, Sparkles, View } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import {
+  ChevronLeft,
+  ChevronRight,
+  RotateCw,
+  Sparkles,
+  Sun,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
 import type { Model3DStyle } from "@/types/vehicle";
-import type { CameraPreset } from "./ShowroomStage3D";
-
-const ShowroomStage3D = dynamic(() => import("./ShowroomStage3D"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-[380px] w-full flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-white via-[#f7f9f7] to-white sm:h-[440px] lg:h-[500px]">
-      <div className="h-12 w-12 animate-spin rounded-full border-2 border-[#e1e8e3] border-t-[#b08831]" />
-      <p className="mt-4 text-xs font-semibold tracking-[0.2em] text-[#023016]/70 uppercase">
-        Preparing 3D Showroom Studio...
-      </p>
-    </div>
-  ),
-});
-
-export const PAINT_SWATCHES = [
-  { name: "Prince Racing Green", hex: "#023016" },
-  { name: "Glacier Pearl", hex: "#ecefeb" },
-  { name: "Obsidian Black", hex: "#141816" },
-  { name: "Royal Champagne", hex: "#b08831" },
-  { name: "Selenite Silver", hex: "#76807c" },
-] as const;
-
-const SILHOUETTES: { label: string; style: Model3DStyle }[] = [
-  { label: "Grand Coupe", style: "coupe" },
-  { label: "Luxury SUV", style: "suv" },
-  { label: "Executive Sedan", style: "sedan" },
-];
-
-const CAMERA_ANGLES: { label: string; preset: CameraPreset }[] = [
-  { label: "Studio 3/4", preset: "hero" },
-  { label: "Profile", preset: "profile" },
-  { label: "Front Grille", preset: "front" },
-  { label: "Elevated", preset: "top" },
-];
 
 interface ShowroomStageWrapperProps {
   initialPaintHex?: string;
@@ -45,151 +19,191 @@ interface ShowroomStageWrapperProps {
   allowSilhouetteSwitch?: boolean;
   heightClass?: string;
   badgeLabel?: string;
+  images?: string[];
+  vehicleTitle?: string;
 }
 
-export function ShowroomStageWrapper({
-  initialPaintHex = "#023016",
-  initialBodyStyle = "suv",
-  allowSilhouetteSwitch = true,
-  heightClass = "h-[360px] sm:h-[420px] lg:h-[470px]",
-  badgeLabel = "Interactive 3D Showroom • Drag to Orbit 360°",
-}: ShowroomStageWrapperProps) {
-  const [paintHex, setPaintHex] = useState(initialPaintHex);
-  const [bodyStyle, setBodyStyle] = useState<Model3DStyle>(initialBodyStyle);
-  const [cameraPreset, setCameraPreset] = useState<CameraPreset>("hero");
-  const [autoRotate, setAutoRotate] = useState(true);
-  const [lightsOn, setLightsOn] = useState(true);
+const STUDIO_ENVIRONMENTS = [
+  {
+    id: "daylight",
+    label: "Gallery White",
+    filter: "contrast(1.03) saturate(1.05) brightness(1.02)",
+    bg: "from-white via-[#f7f9f7] to-white",
+    overlay: "from-transparent via-transparent to-[#023016]/15",
+  },
+  {
+    id: "golden",
+    label: "Golden Hour",
+    filter: "contrast(1.08) saturate(1.16) sepia(0.14) brightness(1.01)",
+    bg: "from-[#fbf6e9] via-white to-[#f7f9f7]",
+    overlay: "from-[#b08831]/20 via-transparent to-[#023016]/25",
+  },
+  {
+    id: "emerald",
+    label: "Prince Studio",
+    filter: "contrast(1.1) saturate(1.08) brightness(0.97)",
+    bg: "from-[#023016] via-[#043e1e] to-[#01210f]",
+    overlay: "from-[#023016]/35 via-transparent to-[#023016]/55",
+  },
+] as const;
 
-  const activePaintName =
-    PAINT_SWATCHES.find((p) => p.hex.toLowerCase() === paintHex.toLowerCase())
-      ?.name ?? "Custom Factory Finish";
+export function ShowroomStageWrapper({
+  images = ["/images/vehicles/ford-f150-raptor.jpg"],
+  vehicleTitle = "Prince Motors Showcase Vehicle",
+  heightClass = "h-[360px] sm:h-[430px]",
+  badgeLabel = "Interactive 3D Studio Inspect • Move Cursor to Tilt & Zoom",
+}: ShowroomStageWrapperProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [envIdx, setEnvIdx] = useState(0);
+  const [zoomed, setZoomed] = useState(false);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), {
+    stiffness: 180,
+    damping: 22,
+  });
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), {
+    stiffness: 180,
+    damping: 22,
+  });
+
+  const activeEnv = STUDIO_ENVIRONMENTS[envIdx];
+  const currentImg = images[activeIdx] || images[0];
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(nx);
+    mouseY.set(ny);
+  };
+
+  const handlePointerLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-[#e1e8e3] bg-gradient-to-b from-white via-[#f9fbf9] to-white shadow-[0_24px_70px_rgba(2,48,22,0.08)]">
-      {/* Top Studio Overlay Bar */}
-      <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex flex-wrap items-center justify-between gap-2">
-        <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#e1e8e3] bg-white/90 px-3.5 py-1.5 text-[11.5px] font-semibold text-[#023016] shadow-xs backdrop-blur-md">
-          <Sparkles className="h-3.5 w-3.5 text-[#b08831]" />
-          <span>{badgeLabel}</span>
-        </div>
-
-        <div className="pointer-events-auto flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setLightsOn((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11.5px] font-semibold backdrop-blur-md transition ${
-              lightsOn
-                ? "border-[#b08831]/50 bg-[#fbf6e9]/95 text-[#023016]"
-                : "border-[#e1e8e3] bg-white/90 text-[#43574b]"
-            }`}
-            title="Toggle LED Headlights & Taillights"
-          >
-            <Lightbulb
-              className={`h-3.5 w-3.5 ${lightsOn ? "text-[#b08831]" : "text-[#6b7d72]"}`}
-            />
-            <span className="hidden sm:inline">LEDs {lightsOn ? "On" : "Off"}</span>
-          </button>
+    <div className="relative overflow-hidden rounded-3xl border border-[#e1e8e3] bg-white shadow-[0_24px_65px_rgba(2,48,22,0.1)]">
+      {/* Interactive 3D Perspective Photorealistic Studio Stage */}
+      <div
+        ref={containerRef}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        style={{ perspective: 1100 }}
+        className={`relative flex w-full items-center justify-center overflow-hidden bg-gradient-to-b ${activeEnv.bg} ${heightClass} cursor-grab active:cursor-grabbing`}
+      >
+        {/* Top Overlay Controls */}
+        <div className="pointer-events-none absolute inset-x-4 top-4 z-20 flex flex-wrap items-center justify-between gap-2">
+          <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#b08831]/45 bg-white/92 px-3.5 py-1.5 text-[11px] font-bold text-[#023016] shadow-xs backdrop-blur-md">
+            <Sparkles className="h-3.5 w-3.5 text-[#b08831]" />
+            <span>{badgeLabel}</span>
+          </div>
 
           <button
             type="button"
-            onClick={() => setAutoRotate((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11.5px] font-semibold backdrop-blur-md transition ${
-              autoRotate
-                ? "border-[#023016] bg-[#023016] text-white"
-                : "border-[#e1e8e3] bg-white/90 text-[#023016]"
-            }`}
-            title="Toggle 360° Turntable Rotation"
+            onClick={() => setZoomed((z) => !z)}
+            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-[#e1e8e3] bg-white/92 px-3 py-1.5 text-[11px] font-bold text-[#023016] shadow-xs backdrop-blur-md hover:border-[#b08831]"
           >
-            <RotateCw
-              className={`h-3.5 w-3.5 ${autoRotate ? "animate-spin text-[#c9a043]" : ""}`}
-              style={autoRotate ? { animationDuration: "6s" } : undefined}
-            />
-            <span className="hidden sm:inline">360°</span>
+            {zoomed ? (
+              <>
+                <ZoomOut className="h-3.5 w-3.5 text-[#b08831]" />
+                Reset Zoom
+              </>
+            ) : (
+              <>
+                <ZoomIn className="h-3.5 w-3.5 text-[#b08831]" />
+                Inspect Detail
+              </>
+            )}
           </button>
         </div>
+
+        {/* 3D Tilted Photorealistic Vehicle Plate */}
+        <motion.div
+          style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+          className="relative z-10 h-[82%] w-[88%] overflow-hidden rounded-2xl border border-[#b08831]/40 shadow-[0_28px_60px_rgba(2,48,22,0.28)]"
+        >
+          <motion.img
+            key={currentImg}
+            src={currentImg}
+            alt={vehicleTitle}
+            initial={{ opacity: 0.2 }}
+            animate={{ opacity: 1, scale: zoomed ? 1.28 : 1.02 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            style={{ filter: activeEnv.filter }}
+            className="h-full w-full object-cover"
+          />
+          <div
+            aria-hidden
+            className={`pointer-events-none absolute inset-0 bg-gradient-to-tr ${activeEnv.overlay}`}
+          />
+        </motion.div>
+
+        {/* Architectural Prince Emerald & Gold Turntable Ring Accent Below */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-16 h-32 w-[82%] rounded-[100%] border-2 border-[#b08831]/55 bg-[#023016]/10 blur-[1px]"
+        />
+
+        {/* Prev / Next Angle Controls */}
+        {images.length > 1 ? (
+          <>
+            <button
+              type="button"
+              onClick={() =>
+                setActiveIdx((i) => (i === 0 ? images.length - 1 : i - 1))
+              }
+              aria-label="Previous studio angle"
+              className="absolute left-3.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/92 text-[#023016] shadow-md hover:bg-[#023016] hover:text-white"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveIdx((i) => (i + 1) % images.length)}
+              aria-label="Next studio angle"
+              className="absolute right-3.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/92 text-[#023016] shadow-md hover:bg-[#023016] hover:text-white"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </>
+        ) : null}
       </div>
 
-      {/* Real-Time Three.js WebGL Canvas */}
-      <ShowroomStage3D
-        paintHex={paintHex}
-        bodyStyle={bodyStyle}
-        cameraPreset={cameraPreset}
-        autoRotate={autoRotate}
-        lightsOn={lightsOn}
-        heightClass={heightClass}
-      />
-
-      {/* Bottom Interactive Studio Control Dock */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#e1e8e3] bg-white/95 px-4 py-3.5 sm:px-6">
-        {/* Paint Finish Swatches */}
-        <div className="flex items-center gap-3">
+      {/* Bottom Studio Lighting & Angle Dock */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e1e8e3] bg-white px-5 py-3.5">
+        <div className="flex items-center gap-2">
+          <Sun className="h-4 w-4 text-[#b08831]" />
           <span className="text-[11px] font-bold tracking-[0.14em] text-[#6b7d72] uppercase">
-            Finish
+            Lighting
           </span>
-          <div className="flex items-center gap-2">
-            {PAINT_SWATCHES.map((swatch) => {
-              const active =
-                paintHex.toLowerCase() === swatch.hex.toLowerCase();
-              return (
-                <button
-                  key={swatch.name}
-                  type="button"
-                  onClick={() => setPaintHex(swatch.hex)}
-                  aria-label={`Select ${swatch.name} paint`}
-                  title={swatch.name}
-                  className={`h-6 w-6 rounded-full border transition-transform ${
-                    active
-                      ? "scale-110 ring-2 ring-[#b08831] ring-offset-2"
-                      : "border-[#c8d4cc] hover:scale-105"
-                  }`}
-                  style={{ backgroundColor: swatch.hex }}
-                />
-              );
-            })}
-          </div>
-          <span className="hidden text-xs font-semibold text-[#023016] md:inline">
-            {activePaintName}
-          </span>
-        </div>
-
-        {/* Silhouette + Camera Presets */}
-        <div className="flex flex-wrap items-center gap-2">
-          {allowSilhouetteSwitch ? (
-            <div className="flex items-center rounded-full border border-[#e1e8e3] bg-[#f7f9f7] p-0.5">
-              {SILHOUETTES.map((item) => (
-                <button
-                  key={item.style}
-                  type="button"
-                  onClick={() => setBodyStyle(item.style)}
-                  className={`rounded-full px-3 py-1 text-[11.5px] font-semibold transition ${
-                    bodyStyle === item.style
-                      ? "bg-[#023016] text-white shadow-xs"
-                      : "text-[#43574b] hover:text-[#023016]"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          ) : null}
-
           <div className="flex items-center gap-1 rounded-full border border-[#e1e8e3] bg-[#f7f9f7] p-0.5">
-            <View className="ml-2 h-3.5 w-3.5 text-[#b08831]" />
-            {CAMERA_ANGLES.map((angle) => (
+            {STUDIO_ENVIRONMENTS.map((env, idx) => (
               <button
-                key={angle.preset}
+                key={env.id}
                 type="button"
-                onClick={() => setCameraPreset(angle.preset)}
-                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
-                  cameraPreset === angle.preset
-                    ? "bg-white text-[#023016] shadow-xs ring-1 ring-[#b08831]/40"
+                onClick={() => setEnvIdx(idx)}
+                className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                  envIdx === idx
+                    ? "bg-[#023016] text-white"
                     : "text-[#43574b] hover:text-[#023016]"
                 }`}
               >
-                {angle.label}
+                {env.label}
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#43574b]">
+          <RotateCw className="h-3.5 w-3.5 text-[#b08831]" />
+          <span>
+            Angle {activeIdx + 1} of {images.length}
+          </span>
         </div>
       </div>
     </div>

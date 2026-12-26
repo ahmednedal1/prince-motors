@@ -322,11 +322,10 @@ export function VehicleDetailClient({
                 </div>
               ) : (
                 <ShowroomStageWrapper
-                  initialPaintHex={vehicle.exteriorHex}
-                  initialBodyStyle={vehicle.model3dStyle}
-                  allowSilhouetteSwitch={false}
+                  images={vehicle.images}
+                  vehicleTitle={fullTitle}
                   heightClass="h-[360px] sm:h-[430px]"
-                  badgeLabel={`3D Studio • ${fullTitle} (${vehicle.exteriorColor})`}
+                  badgeLabel={`3D Studio Inspect • ${fullTitle} (${vehicle.exteriorColor})`}
                 />
               )}
 

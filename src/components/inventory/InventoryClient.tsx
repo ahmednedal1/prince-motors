@@ -80,7 +80,7 @@ export function InventoryClient({ vehicles }: InventoryClientProps) {
     Number(searchParams.get("minPrice")) || 0
   );
   const [maxPrice, setMaxPrice] = useState<number>(
-    Number(searchParams.get("maxPrice")) || 85000
+    Number(searchParams.get("maxPrice")) || 100000
   );
   const [minMileage, setMinMileage] = useState<string>("");
   const [maxMileage, setMaxMileage] = useState<string>(
@@ -232,7 +232,7 @@ export function InventoryClient({ vehicles }: InventoryClientProps) {
     make,
     model,
     minPrice > 0 ? "minP" : "",
-    maxPrice < 85000 ? "maxP" : "",
+    maxPrice < 100000 ? "maxP" : "",
     minMileage,
     maxMileage,
     minYear,
@@ -251,7 +251,7 @@ export function InventoryClient({ vehicles }: InventoryClientProps) {
     setMake("");
     setModel("");
     setMinPrice(0);
-    setMaxPrice(85000);
+    setMaxPrice(100000);
     setMinMileage("");
     setMaxMileage("");
     setMinYear("");
@@ -444,13 +444,13 @@ export function InventoryClient({ vehicles }: InventoryClientProps) {
                   Max Price
                 </label>
                 <span className="text-xs font-extrabold text-[#b08831] tabular-nums">
-                  {maxPrice >= 85000 ? "Any" : formatCurrency(maxPrice)}
+                  {maxPrice >= 100000 ? "Any" : formatCurrency(maxPrice)}
                 </span>
               </div>
               <input
                 type="range"
                 min={15000}
-                max={85000}
+                max={100000}
                 step={2500}
                 value={maxPrice}
                 onChange={(e) => {
