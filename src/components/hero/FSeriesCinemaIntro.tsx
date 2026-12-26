@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -10,8 +10,6 @@ import {
   Play,
   RotateCcw,
   Sparkles,
-  Volume2,
-  VolumeX,
 } from "lucide-react";
 import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
 
@@ -28,7 +26,6 @@ interface CinemaScene {
   kineticTop?: string;
   kineticBottom?: string;
   vehicleSlug?: string;
-  v8Pitch: number;
   panFrom: { scale: number; x: string; y: string };
   panTo: { scale: number; x: string; y: string };
 }
@@ -45,7 +42,6 @@ const MUSCLE_SCENES: CinemaScene[] = [
     stat: "486 HP • 5.0L COYOTE V8 • BRONZE PACKAGE",
     price: "$56,990",
     vehicleSlug: "2024-ford-mustang-gt-s650-fastback",
-    v8Pitch: 58,
     panFrom: { scale: 1.03, x: "0%", y: "-1%" },
     panTo: { scale: 1.1, x: "-1.2%", y: "-2%" },
   },
@@ -56,7 +52,6 @@ const MUSCLE_SCENES: CinemaScene[] = [
     kind: "kinetic",
     kineticTop: "WHERE THERE'S A WILL",
     kineticBottom: "THERE'S AMERICAN MUSCLE",
-    v8Pitch: 52,
     panFrom: { scale: 1, x: "0%", y: "0%" },
     panTo: { scale: 1, x: "0%", y: "0%" },
   },
@@ -71,7 +66,6 @@ const MUSCLE_SCENES: CinemaScene[] = [
     stat: "717 HP • 6.2L SUPERCHARGED HEMI V8 • BREMBO",
     price: "$86,900",
     vehicleSlug: "2023-dodge-challenger-srt-hellcat",
-    v8Pitch: 48,
     panFrom: { scale: 1.09, x: "1.4%", y: "-1%" },
     panTo: { scale: 1.02, x: "-1%", y: "-1%" },
   },
@@ -86,7 +80,6 @@ const MUSCLE_SCENES: CinemaScene[] = [
     stat: "495 HP • 6.2L MID-ENGINE LT2 V8 • Z51 PACKAGE",
     price: "$92,900",
     vehicleSlug: "2024-chevrolet-corvette-stingray-c8-z51",
-    v8Pitch: 66,
     panFrom: { scale: 1.03, x: "-1%", y: "-1%" },
     panTo: { scale: 1.1, x: "1.2%", y: "-2%" },
   },
@@ -101,7 +94,6 @@ const MUSCLE_SCENES: CinemaScene[] = [
     stat: "455 HP • 6.2L LT1 V8 • MAGNETIC RIDE CONTROL",
     price: "$54,990",
     vehicleSlug: "2024-chevrolet-camaro-2ss-coupe",
-    v8Pitch: 54,
     panFrom: { scale: 1.08, x: "-1%", y: "-1%" },
     panTo: { scale: 1.02, x: "1%", y: "-1%" },
   },
@@ -113,7 +105,6 @@ const MUSCLE_SCENES: CinemaScene[] = [
     image: "/images/showroom/dealership-exterior.jpg",
     badge: "700 BURNHAMTHORPE RD W • MISSISSAUGA, ON",
     stat: "10,000+ GTA DRIVERS SERVED • 150-POINT CERTIFIED",
-    v8Pitch: 54,
     panFrom: { scale: 1.04, x: "0%", y: "0%" },
     panTo: { scale: 1.11, x: "0%", y: "-1%" },
   },
@@ -124,8 +115,6 @@ export function FSeriesCinemaIntro() {
   const [sceneIndex, setSceneIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(0);
-  const [revving, setRevving] = useState(false);
-  const audioCtxRef = useRef<AudioContext | null>(null);
 
   const activeScene = MUSCLE_SCENES[sceneIndex];
 
@@ -162,81 +151,6 @@ export function FSeriesCinemaIntro() {
     setProgress(0);
     setIsPlaying(true);
   };
-
-  // Native Web Audio API synthesized American V8 exhaust start
-  const playV8EngineSound = useCallback((baseFreq: number) => {
-    try {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext })
-          .webkitAudioContext;
-      if (!AudioCtx) return;
-
-      if (!audioCtxRef.current) {
-        audioCtxRef.current = new AudioCtx();
-      }
-      const ctx = audioCtxRef.current;
-      if (ctx.state === "suspended") ctx.resume();
-
-      const now = ctx.currentTime;
-      const duration = 1.65;
-
-      const osc1 = ctx.createOscillator();
-      const osc2 = ctx.createOscillator();
-      const oscSub = ctx.createOscillator();
-      const filter = ctx.createBiquadFilter();
-      const masterGain = ctx.createGain();
-
-      osc1.type = "sawtooth";
-      osc2.type = "triangle";
-      oscSub.type = "sine";
-
-      osc1.frequency.setValueAtTime(baseFreq * 0.85, now);
-      osc1.frequency.exponentialRampToValueAtTime(baseFreq * 2.55, now + 0.34);
-      osc1.frequency.exponentialRampToValueAtTime(baseFreq * 1.15, now + 0.95);
-      osc1.frequency.exponentialRampToValueAtTime(baseFreq * 1.9, now + 1.18);
-      osc1.frequency.exponentialRampToValueAtTime(baseFreq * 0.95, now + duration);
-
-      osc2.frequency.setValueAtTime(baseFreq * 1.5, now);
-      osc2.frequency.exponentialRampToValueAtTime(baseFreq * 3.8, now + 0.34);
-      osc2.frequency.exponentialRampToValueAtTime(baseFreq * 1.6, now + duration);
-
-      oscSub.frequency.setValueAtTime(baseFreq * 0.5, now);
-      oscSub.frequency.exponentialRampToValueAtTime(baseFreq * 1.2, now + 0.35);
-      oscSub.frequency.exponentialRampToValueAtTime(baseFreq * 0.55, now + duration);
-
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(220, now);
-      filter.frequency.exponentialRampToValueAtTime(1150, now + 0.35);
-      filter.frequency.exponentialRampToValueAtTime(360, now + 0.95);
-      filter.frequency.exponentialRampToValueAtTime(880, now + 1.18);
-      filter.frequency.exponentialRampToValueAtTime(200, now + duration);
-      filter.Q.value = 3.2;
-
-      masterGain.gain.setValueAtTime(0.001, now);
-      masterGain.gain.linearRampToValueAtTime(0.24, now + 0.08);
-      masterGain.gain.setValueAtTime(0.22, now + 1.15);
-      masterGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-      osc1.connect(filter);
-      osc2.connect(filter);
-      oscSub.connect(filter);
-      filter.connect(masterGain);
-      masterGain.connect(ctx.destination);
-
-      osc1.start(now);
-      osc2.start(now);
-      oscSub.start(now);
-      osc1.stop(now + duration);
-      osc2.stop(now + duration);
-      oscSub.stop(now + duration);
-
-      setRevving(true);
-      window.setTimeout(() => setRevving(false), 1650);
-    } catch {
-      // Ignore browser audio policy blocks
-    }
-  }, []);
 
   // Optional custom MP4 uploaded via /admin
   if (settings.introVideoUrl && settings.introVideoUrl.trim().length > 4) {
@@ -494,24 +408,6 @@ export function FSeriesCinemaIntro() {
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             )}
-
-            <button
-              type="button"
-              onClick={() => playV8EngineSound(activeScene.v8Pitch)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-bold transition ${
-                revving
-                  ? "border-[#e2c069] bg-[#b08831] text-white"
-                  : "border-white/25 bg-white/10 text-white hover:border-[#e2c069] hover:text-[#e2c069]"
-              }`}
-              title="Hear V8 engine rev"
-            >
-              {revving ? (
-                <Volume2 className="h-3.5 w-3.5 animate-pulse" />
-              ) : (
-                <VolumeX className="h-3.5 w-3.5 text-[#e2c069]" />
-              )}
-              <span>{revving ? "Revving..." : "Hear V8"}</span>
-            </button>
 
             <button
               type="button"
