@@ -23,6 +23,7 @@ import { FSeriesCinemaIntro } from "@/components/hero/FSeriesCinemaIntro";
 import { FSeriesModelsShowcase } from "@/components/home/FSeriesModelsShowcase";
 import { VehicleCard } from "@/components/vehicles/VehicleCard";
 import { Reveal } from "@/components/ui/Reveal";
+import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
 
 interface HomeClientProps {
   featuredVehicles: Vehicle[];
@@ -32,6 +33,7 @@ interface HomeClientProps {
 
 type HomeFilterKey =
   | "all"
+  | "muscle"
   | "fseries"
   | "suv"
   | "sedan"
@@ -42,22 +44,22 @@ type HomeFilterKey =
 
 const FEATURED_FILTERS: { key: HomeFilterKey; label: string }[] = [
   { key: "all", label: "All" },
+  { key: "muscle", label: "American Muscle" },
   { key: "fseries", label: "Ford F-Series" },
   { key: "suv", label: "SUVs" },
   { key: "sedan", label: "Sedans" },
   { key: "coupe", label: "Coupes" },
   { key: "under25k", label: "Under $25k" },
   { key: "lowmileage", label: "Low Mileage" },
-  { key: "electrified", label: "Hybrid & EV" },
 ];
 
 const HERO_CHIPS = [
+  { label: "American Muscle", href: "/vehicles?bodyStyle=Coupe" },
   { label: "Ford F-Series", href: "/vehicles?make=Ford" },
   { label: "Shop all", href: "/vehicles" },
   { label: "SUVs", href: "/vehicles?bodyStyle=SUV+%2F+Crossover" },
   { label: "Sedans", href: "/vehicles?bodyStyle=Sedan" },
   { label: "Under $25k", href: "/vehicles?maxPrice=25000" },
-  { label: "Low mileage", href: "/vehicles?maxMileage=30000" },
 ];
 
 const WHY_PILLARS = [
@@ -89,7 +91,11 @@ export function HomeClient({
   reviews,
 }: HomeClientProps) {
   const router = useRouter();
+  const settings = useSiteSettings();
   const [heroQuery, setHeroQuery] = useState("");
+  const phoneHref = `tel:${settings.phone.replace(/[^0-9+]/g, "")}`;
+  const emailHref = `mailto:${settings.email}`;
+  const fullAddress = `${settings.addressLine1}, ${settings.city}, ${settings.province} ${settings.postalCode}`;
   const [lotSearch, setLotSearch] = useState("");
   const [activeFilter, setActiveFilter] = useState<HomeFilterKey>("all");
 
@@ -111,6 +117,12 @@ export function HomeClient({
       }
 
       switch (activeFilter) {
+        case "muscle":
+          return (
+            v.badges.some((b) => b.toLowerCase().includes("muscle")) ||
+            (["Ford", "Dodge", "Chevrolet"].includes(v.make) &&
+              v.bodyStyle === "Coupe")
+          );
         case "fseries":
           return v.make === "Ford" || v.bodyStyle === "Truck";
         case "suv":
@@ -156,7 +168,7 @@ export function HomeClient({
               className="inline-flex items-center gap-2 rounded-full border border-[#b08831]/35 bg-[#fbf6e9] px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] text-[#023016] uppercase"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#b08831]" />
-              Mississauga Used &amp; Luxury Car Dealership
+              {settings.heroEyebrow}
             </motion.div>
 
             <motion.h1
@@ -165,9 +177,9 @@ export function HomeClient({
               transition={{ duration: 0.65, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
               className="mt-5 font-serif text-[42px] font-bold leading-[1.08] tracking-[-0.02em] text-[#023016] sm:text-[56px] lg:text-[68px]"
             >
-              Buy or sell your next vehicle —{" "}
+              {settings.heroHeadline}{" "}
               <span className="relative inline-block text-[#023016]">
-                online or in person.
+                {settings.heroHeadlineAccent}
                 <span className="absolute -bottom-1 left-0 right-0 h-[3px] rounded-full bg-gradient-to-r from-[#b08831] via-[#e2c069] to-[#b08831]" />
               </span>
             </motion.h1>
@@ -178,15 +190,7 @@ export function HomeClient({
               transition={{ duration: 0.65, delay: 0.14 }}
               className="mx-auto mt-5 max-w-2xl text-[16.5px] leading-relaxed text-[#43574b] sm:text-[18.5px]"
             >
-              Located in the heart of Mississauga,{" "}
-              <strong className="font-semibold text-[#023016]">
-                Prince Motors
-              </strong>{" "}
-              has proudly served over{" "}
-              <strong className="font-semibold text-[#023016]">
-                10,000 GTA clients
-              </strong>{" "}
-              with inspected luxury &amp; everyday vehicles.
+              {settings.heroSubheadline}
             </motion.p>
 
             {/* Centered Search Bar (AutoCity Conversion Architecture) */}
@@ -296,15 +300,15 @@ export function HomeClient({
                   Call or Concierge Desk
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
-                  <a href={DEALERSHIP.phoneHref} className="hover:text-[#e2c069]">
-                    {DEALERSHIP.phone}
+                  <a href={phoneHref} className="hover:text-[#e2c069]">
+                    {settings.phone}
                   </a>
                   <span className="text-white/40">|</span>
                   <a
-                    href={DEALERSHIP.emailHref}
+                    href={emailHref}
                     className="font-normal text-white/90 hover:text-[#e2c069]"
                   >
-                    {DEALERSHIP.email}
+                    {settings.email}
                   </a>
                 </div>
               </div>
@@ -314,15 +318,15 @@ export function HomeClient({
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#e2c069]" />
               <div>
                 <p className="text-[11px] font-bold tracking-[0.18em] text-[#e2c069] uppercase">
-                  Visit Us in Mississauga
+                  Visit Us in {settings.city}
                 </p>
                 <a
-                  href={DEALERSHIP.mapsDirectionsUrl}
+                  href={settings.mapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-1 block text-sm text-white/90 underline-offset-4 hover:text-[#e2c069] hover:underline"
                 >
-                  {DEALERSHIP.fullAddress}
+                  {fullAddress}
                 </a>
               </div>
             </div>
@@ -730,20 +734,20 @@ export function HomeClient({
               About Prince Motors
             </span>
             <h2 className="mt-2 font-serif text-[34px] font-bold leading-[1.14] text-[#023016] sm:text-[44px]">
-              Mississauga&apos;s family-friendly luxury dealership, where buying a car is quick, easy, and effortless.
+              {settings.aboutHeadline}
             </h2>
             <p className="mt-4 text-[15.5px] leading-relaxed text-[#43574b]">
-              At Prince Motors, we combine boutique showroom hospitality with transparent market pricing. Every vehicle is hand-selected, 150-point inspected, and paired with clear CARFAX documentation so you can buy with complete peace of mind.
+              {settings.aboutBody1}
             </p>
             <p className="mt-3 text-[15.5px] leading-relaxed text-[#43574b]">
-              Whether you are upgrading into a flagship European SUV or applying for{" "}
+              {settings.aboutBody2}{" "}
               <Link
                 href="/bad-credit-car-loans"
                 className="font-semibold text-[#023016] underline decoration-[#b08831] underline-offset-4 hover:text-[#b08831]"
               >
-                bad credit car loans
+                Explore bad credit car loans
               </Link>
-              , our finance specialists work respectfully around your monthly goals. We proudly serve drivers across the GTA and beyond:
+              . We proudly serve drivers across the GTA and beyond:
             </p>
 
             {/* 8 GTA City SEO Pills */}
@@ -837,15 +841,15 @@ export function HomeClient({
                   Address
                 </h3>
                 <p className="mt-4 text-[17px] font-bold leading-snug text-[#023016]">
-                  {DEALERSHIP.addressLine1}
+                  {settings.addressLine1}
                   <br />
-                  {DEALERSHIP.city}, {DEALERSHIP.province} {DEALERSHIP.postalCode}
+                  {settings.city}, {settings.province} {settings.postalCode}
                 </p>
                 <p className="mt-2 text-sm text-[#6b7d72]">
-                  Conveniently minutes off Highway 403 &amp; QEW in central Mississauga.
+                  Conveniently minutes off Highway 403 &amp; QEW in central {settings.city}.
                 </p>
                 <a
-                  href={DEALERSHIP.mapsDirectionsUrl}
+                  href={settings.mapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#023016] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#064b24]"
@@ -862,7 +866,7 @@ export function HomeClient({
                   Hours of Operation
                 </h3>
                 <ul className="mt-4 space-y-2 text-[14px]">
-                  {DEALERSHIP.hours.map((h) => {
+                  {settings.hours.map((h) => {
                     const isToday = h.dayIndex === todayIndex;
                     return (
                       <li
@@ -894,18 +898,18 @@ export function HomeClient({
                 </h3>
                 <div className="mt-4 space-y-2.5">
                   <a
-                    href={DEALERSHIP.phoneHref}
+                    href={phoneHref}
                     className="flex items-center gap-2.5 text-xl font-extrabold text-[#023016] hover:text-[#b08831]"
                   >
                     <Phone className="h-4 w-4 text-[#b08831]" />
-                    {DEALERSHIP.phone}
+                    {settings.phone}
                   </a>
                   <a
-                    href={DEALERSHIP.emailHref}
+                    href={emailHref}
                     className="flex items-center gap-2.5 text-sm font-medium text-[#43574b] hover:text-[#023016]"
                   >
                     <Mail className="h-4 w-4 text-[#b08831]" />
-                    {DEALERSHIP.email}
+                    {settings.email}
                   </a>
                 </div>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -931,7 +935,7 @@ export function HomeClient({
             <div className="relative isolate z-0 mt-6 overflow-hidden rounded-3xl border border-[#e1e8e3] bg-white shadow-sm">
               <iframe
                 title="Prince Motors Mississauga Showroom Map"
-                src={DEALERSHIP.mapsEmbedUrl}
+                src={settings.mapsEmbedUrl}
                 className="h-[360px] w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

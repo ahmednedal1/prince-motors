@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Schedule a private, pressure-free test drive at Prince Motors in Mississauga, Ontario.",
 };
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function TestDrivePage() {
   const vehicles = await getAllVehicles();

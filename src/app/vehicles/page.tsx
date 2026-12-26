@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Browse Prince Motors' inspected luxury and pre-owned inventory in Mississauga, ON. Filter by make, model, body style, price, mileage, fuel type, and compare vehicles side by side.",
 };
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function VehiclesPage() {
   const vehicles = await getAllVehicles();

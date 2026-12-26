@@ -6,7 +6,7 @@ import {
 } from "@/lib/supabase/repository";
 import { HomeClient } from "@/components/home/HomeClient";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const [featuredVehicles, allVehicles, reviews] = await Promise.all([

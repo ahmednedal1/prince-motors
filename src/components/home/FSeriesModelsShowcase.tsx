@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
 
 interface FSeriesModelCard {
   id: string;
@@ -84,6 +85,7 @@ const CAPABILITY_CARDS = [
 ];
 
 export function FSeriesModelsShowcase() {
+  const settings = useSiteSettings();
   const [expanded, setExpanded] = useState<Record<string, boolean>>({
     f150: false,
     superduty: false,
@@ -103,10 +105,10 @@ export function FSeriesModelsShowcase() {
                 Ford F-Series® Flagship Division
               </span>
               <h2 className="mt-2 font-serif text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-[#023016] sm:text-[48px]">
-                These trucks go to work — and arrive in royal style.
+                {settings.fseriesHeadline}
               </h2>
               <p className="mt-3 text-[16.5px] leading-relaxed text-[#43574b]">
-                Inspired by the iconic Ford F-Series® heritage: explore F-150®, Raptor, Lightning Electric, and Super Duty® diesel trucks right here in Mississauga.
+                {settings.fseriesSubheadline}
               </p>
             </div>
 

@@ -9,6 +9,50 @@ insert into public.vehicles (
   badges, images, description, model_3d_style
 ) values
 (
+  '2024-ford-mustang-gt-s650-fastback', 'PM-4000', '1FA6P8CF4R5412890', 2024, 'Ford', 'Mustang GT S650',
+  '5.0L Coyote V8 | Bronze Package | Active Exhaust | Clean Carfax', 'Coupe',
+  56990, 59990, 8400, 'Vapor Metallic Grey', '#62686B', 'Obsidian Leather / Alcantara',
+  '10-Speed SelectShift Automatic', 'RWD', '5.0L Ti-VCT Coyote V8 (486 HP)', 'Gasoline', '2-door', '8 Cylinder',
+  true, 'available', true, true, true,
+  '["AMERICAN MUSCLE","5.0L V8","CLEAN CARFAX","LOW KM"]'::jsonb,
+  '["/images/vehicles/ford-mustang-s650.jpg","/images/vehicles/interior-luxury-3.jpg","/images/vehicles/ford-f150-raptor.jpg"]'::jsonb,
+  'Head-turning 7th-generation 2024 Ford Mustang GT Fastback in Vapor Metallic with factory Bronze Appearance wheels and active valve quad exhaust.',
+  'coupe'
+),
+(
+  '2023-dodge-challenger-srt-hellcat', 'PM-3998', '2C3CDZC98PH519204', 2023, 'Dodge', 'Challenger SRT Hellcat',
+  '6.2L Supercharged HEMI V8 | 717 HP | Brembo | Clean Carfax', 'Coupe',
+  86900, 91500, 11200, 'Sublime Green / Satin Black Hood', '#5BA621', 'Black Laguna Leather',
+  '8-Speed TorqueFlite Automatic', 'RWD', '6.2L Supercharged HEMI V8 (717 HP)', 'Gasoline', '2-door', '8 Cylinder',
+  true, 'available', true, true, true,
+  '["AMERICAN MUSCLE","717 HP HELLCAT","CLEAN CARFAX","ONE OWNER"]'::jsonb,
+  '["/images/vehicles/dodge-challenger-hellcat.jpg","/images/vehicles/interior-luxury-2.jpg","/images/vehicles/interior-luxury-3.jpg"]'::jsonb,
+  'Collector-grade 2023 Dodge Challenger SRT Hellcat featuring the 717-horsepower supercharged 6.2L HEMI V8 and 6-piston Brembo brakes.',
+  'coupe'
+),
+(
+  '2024-chevrolet-corvette-stingray-c8-z51', 'PM-3996', '1G1YB2D41R5108432', 2024, 'Chevrolet', 'Corvette Stingray C8',
+  '2LT Z51 Performance | Mid-Engine 6.2L V8 | Clean Carfax', 'Coupe',
+  92900, 97500, 6900, 'Torch Red', '#C4161C', 'Adrenaline Red / Jet Black Leather',
+  '8-Speed Dual-Clutch Automatic', 'RWD', '6.2L LT2 Mid-Engine V8 (495 HP)', 'Gasoline', '2-door', '8 Cylinder',
+  true, 'available', true, true, true,
+  '["AMERICAN MUSCLE","MID-ENGINE V8","Z51 PACKAGE","LOW KM"]'::jsonb,
+  '["/images/vehicles/chevrolet-corvette-c8.jpg","/images/vehicles/interior-luxury-3.jpg","/images/vehicles/interior-luxury-1.jpg"]'::jsonb,
+  'Torch Red 2024 Chevrolet Corvette Stingray 2LT with Z51 Performance Package, Front Lift Memory, and ultra-low Ontario kilometres.',
+  'coupe'
+),
+(
+  '2024-chevrolet-camaro-2ss-coupe', 'PM-3994', '1G1FH1R74R0114829', 2024, 'Chevrolet', 'Camaro 2SS',
+  '6.2L LT1 V8 | Magnetic Ride | Black Alloy Wheels | Clean Carfax', 'Coupe',
+  54990, 58490, 13400, 'Summit White', '#F2F4F2', 'Jet Black Perforated Leather',
+  '10-Speed Paddle-Shift Automatic', 'RWD', '6.2L LT1 V8 (455 HP)', 'Gasoline', '2-door', '8 Cylinder',
+  true, 'available', true, true, true,
+  '["AMERICAN MUSCLE","6.2L LT1 V8","CLEAN CARFAX","ONE OWNER"]'::jsonb,
+  '["/images/vehicles/chevrolet-camaro-zl1.jpg","/images/vehicles/interior-luxury-2.jpg","/images/vehicles/interior-luxury-3.jpg"]'::jsonb,
+  'Final-model-year 2024 Chevrolet Camaro 2SS in Summit White with satin black 20-inch wheels, Dual-Mode Performance Exhaust, and zero accidents.',
+  'coupe'
+),
+(
   '2024-ford-f-150-raptor-4x4-supercrew', 'PM-4001', '1FTFW1RG9RFA48210', 2024, 'Ford', 'F-150 Raptor',
   '4x4 SuperCrew | 3.5L High-Output EcoBoost | FOX Live Valve', 'Truck',
   84990, 89500, 12800, 'Oxford White', '#F3F5F3', 'Black Recaro Leather',

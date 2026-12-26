@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
+import { appendLocalLead } from "@/lib/admin/store";
 
 type LeadType =
   | "vehicle_inquiry"
@@ -34,10 +35,11 @@ export async function POST(request: Request) {
     const referenceId = `PM-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
 
     if (!supabase) {
-      // Graceful demo persistence response when env keys are not yet attached
+      // Persist directly to local studio store so leads show live in /admin CRM
+      await appendLocalLead(type, payload);
       return NextResponse.json({
         ok: true,
-        persisted: "preview",
+        persisted: "local",
         referenceId,
         message:
           "Your request has been received by the Prince Motors concierge team.",

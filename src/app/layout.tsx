@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { GarageProvider } from "@/components/providers/GarageProvider";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { CompareModal } from "@/components/modals/CompareModal";
+import { SiteSettingsProvider } from "@/components/providers/SiteSettingsProvider";
+import { SiteChrome } from "@/components/layout/SiteChrome";
+import { getSiteSettings } from "@/lib/supabase/repository";
 import { DEALERSHIP } from "@/lib/dealership";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -21,23 +21,27 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: {
     default: `${DEALERSHIP.name} | Mississauga Luxury & Pre-Owned Car Dealership`,
     template: `%s | ${DEALERSHIP.name}`,
   },
   description:
-    "Buy or sell your next vehicle online or in person at Prince Motors in Mississauga, Ontario. Curated pre-owned luxury & everyday vehicles, 2-minute pre-approval, and interactive 3D showroom.",
+    "Buy or sell your next vehicle online or in person at Prince Motors in Mississauga, Ontario. Curated Ford F-Series, luxury SUVs & everyday vehicles with 2-minute pre-approval.",
   icons: {
     icon: "/images/prince-motors-crest.png",
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const settings = await getSiteSettings();
+
   return (
     <html
       lang="en"
@@ -45,14 +49,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-white text-[#0a1d12] antialiased selection:bg-[#023016] selection:text-[#e2c069]">
-        <GarageProvider>
-          <div className="flex min-h-screen flex-col bg-white">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-          <CompareModal />
-        </GarageProvider>
+        <SiteSettingsProvider settings={settings}>
+          <GarageProvider>
+            <SiteChrome>{children}</SiteChrome>
+          </GarageProvider>
+        </SiteSettingsProvider>
       </body>
     </html>
   );

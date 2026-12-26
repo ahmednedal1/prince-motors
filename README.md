@@ -18,11 +18,23 @@ Sampled directly from the official Prince Motors emblem:
   - **Sell / Trade Your Car (`/sell-your-car`):** 9-field valuation form + drag-and-drop 5-photo uploader wired to Supabase Storage (`trade-in-photos`).
   - **Test Drive (`/test-drive`), Contact (`/contact`), About Us (`/about-us`), Bad Credit Loans (`/bad-credit-car-loans`), Local GTA Pages (`/areas/[city]`), and Privacy Policy (`/privacy-policy`).**
 
+## Owner Admin Studio (`/admin`)
+The dealership owner can manage **everything** on the website from `/admin` (accessible via the `Owner Portal` link in the footer):
+- **Inventory & Pricing Manager:** Add new cars, quick-edit sale & original prices inline, mark `Available / Pending / Sold`, toggle Homepage Featured, drag-and-drop vehicle photos (`vehicle-photos` Storage bucket), or delete cars.
+- **Full-Site CMS:** Edit dealership name, phone, email, address, 7-day showroom hours, social links, hero headlines, custom intro `.mp4` video upload/URL, F-Series section copy, About Us story, and Ontario financing calculator defaults (HST %, APR %, term).
+- **Client Reviews & Concierge CRM Leads:** Manage published Google reviews and track all 5 incoming lead streams (`Make It Yours`, `9-Step Financing`, `Sell / Trade-In`, `Test Drives`, `Contact`).
+
 ## Supabase Setup
 1. Create a Supabase project (recommended region: `ca-central-1`).
-2. Run [`supabase/migrations/001_prince_motors_schema.sql`](supabase/migrations/001_prince_motors_schema.sql) in the Supabase SQL Editor (creates all 7 tables, B-tree indexes, strict Row-Level Security policies, least-privilege grants, and the `trade-in-photos` Storage bucket).
-3. Run [`supabase/seed.sql`](supabase/seed.sql) to populate all 16 showroom vehicles and verified reviews.
-4. Copy `.env.example` to `.env.local` and set:
+2. Run [`supabase/migrations/001_prince_motors_schema.sql`](supabase/migrations/001_prince_motors_schema.sql) and [`supabase/migrations/002_admin_cms_and_auth.sql`](supabase/migrations/002_admin_cms_and_auth.sql) in the Supabase SQL Editor.
+3. Run [`supabase/seed.sql`](supabase/seed.sql) to populate all 19 showroom vehicles (including the Ford F-Series flagship lineup) and verified reviews.
+4. Create your owner user in **Supabase Auth → Users** (`ahmednedal25@gmail.com`) and grant admin role in SQL Editor:
+   ```sql
+   update auth.users
+   set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role": "admin"}'::jsonb
+   where email = 'ahmednedal25@gmail.com';
+   ```
+5. Copy `.env.example` to `.env.local` and set:
    ```env
    NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key_here

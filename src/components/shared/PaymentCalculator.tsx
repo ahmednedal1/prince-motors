@@ -5,9 +5,9 @@ import Link from "next/link";
 import { Calculator, Sparkles } from "lucide-react";
 import {
   calculateFinancingPayment,
-  DEALERSHIP,
   formatCurrency,
 } from "@/lib/dealership";
+import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
 
 interface PaymentCalculatorProps {
   initialPrice?: number;
@@ -24,18 +24,19 @@ export function PaymentCalculator({
   compact = false,
   showPreApproveCta = true,
 }: PaymentCalculatorProps) {
+  const settings = useSiteSettings();
   const [vehiclePrice, setVehiclePrice] = useState(initialPrice);
   const [downPayment, setDownPayment] = useState(2500);
   const [tradeInValue, setTradeInValue] = useState(0);
   const [tradeInOwed, setTradeInOwed] = useState(0);
   const [salesTaxRate, setSalesTaxRate] = useState<number>(
-    DEALERSHIP.ontarioHstRate
+    settings.ontarioHstRate
   );
   const [interestRate, setInterestRate] = useState<number>(
-    DEALERSHIP.defaultApr
+    settings.defaultApr
   );
   const [termMonths, setTermMonths] = useState<number>(
-    DEALERSHIP.defaultTermMonths
+    settings.defaultTermMonths
   );
   const [frequency, setFrequency] = useState<"weekly" | "biweekly" | "monthly">(
     "biweekly"

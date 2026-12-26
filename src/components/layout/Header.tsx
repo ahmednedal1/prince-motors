@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { DEALERSHIP } from "@/lib/dealership";
 import { useGarage } from "@/components/providers/GarageProvider";
+import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
 
 const NAV_LINKS = [
   { href: "/vehicles", label: "Inventory", highlight: false },
@@ -29,6 +30,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { savedIds, compareVehicles, setCompareModalOpen } = useGarage();
+  const settings = useSiteSettings();
+  const phoneHref = `tel:${settings.phone.replace(/[^0-9+]/g, "")}`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 14);
@@ -152,7 +155,7 @@ export function Header() {
           </Link>
 
           <a
-            href={DEALERSHIP.mapsDirectionsUrl}
+            href={settings.mapsDirectionsUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Get directions to Prince Motors"
@@ -164,7 +167,7 @@ export function Header() {
 
           {/* Desktop Call Us Pill */}
           <a
-            href={DEALERSHIP.phoneHref}
+            href={phoneHref}
             className="hidden items-center gap-2 rounded-full bg-[#023016] px-5 py-2.5 text-[14px] font-bold text-white shadow-[0_6px_18px_rgba(2,48,22,0.2)] transition hover:-translate-y-0.5 hover:bg-[#064b24] sm:inline-flex"
           >
             <Phone className="h-3.5 w-3.5 text-[#c9a043]" />
@@ -173,7 +176,7 @@ export function Header() {
 
           {/* Mobile Phone Icon */}
           <a
-            href={DEALERSHIP.phoneHref}
+            href={phoneHref}
             aria-label="Call Prince Motors"
             className="flex h-10 w-10 items-center justify-center rounded-full bg-[#023016] text-white sm:hidden"
           >
@@ -235,8 +238,8 @@ export function Header() {
                 Book a Test Drive
               </Link>
               <div className="mt-4 flex items-center justify-between text-xs text-[#43574b]">
-                <span>{DEALERSHIP.phone}</span>
-                <span>{DEALERSHIP.city}, {DEALERSHIP.province}</span>
+                <span>{settings.phone}</span>
+                <span>{settings.city}, {settings.province}</span>
               </div>
             </nav>
           </motion.div>

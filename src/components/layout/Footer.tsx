@@ -1,9 +1,15 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, MapPin, Phone, Mail, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Lock, MapPin, Phone, Mail, ShieldCheck } from "lucide-react";
 import { DEALERSHIP } from "@/lib/dealership";
+import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
 
 export function Footer() {
+  const settings = useSiteSettings();
+  const phoneHref = `tel:${settings.phone.replace(/[^0-9+]/g, "")}`;
+  const emailHref = `mailto:${settings.email}`;
   return (
     <footer className="border-t border-[#e1e8e3] bg-[#f7f9f7] text-[#0a1d12]">
       {/* Gold filigree accent line */}
@@ -218,18 +224,18 @@ export function Footer() {
             </p>
             <div className="mt-4 flex flex-col gap-1.5 text-[14px] font-medium text-[#023016]">
               <a
-                href={DEALERSHIP.phoneHref}
+                href={phoneHref}
                 className="inline-flex items-center gap-2 hover:text-[#b08831]"
               >
                 <Phone className="h-3.5 w-3.5 text-[#b08831]" />
-                {DEALERSHIP.phone}
+                {settings.phone}
               </a>
               <a
-                href={DEALERSHIP.emailHref}
+                href={emailHref}
                 className="inline-flex items-center gap-2 hover:text-[#b08831]"
               >
                 <Mail className="h-3.5 w-3.5 text-[#b08831]" />
-                {DEALERSHIP.email}
+                {settings.email}
               </a>
             </div>
           </div>
@@ -241,15 +247,27 @@ export function Footer() {
             <div className="mt-3.5 space-y-2 text-[14px] text-[#43574b]">
               <div className="flex justify-between gap-4 border-b border-dashed border-[#e1e8e3] pb-1.5">
                 <span>Mon – Thu</span>
-                <span className="font-semibold text-[#023016]">10:00 AM – 7:30 PM</span>
+                <span className="font-semibold text-[#023016]">
+                  {settings.hours[0]?.closed
+                    ? "Closed"
+                    : `${settings.hours[0]?.open || "10:00 AM"} – ${settings.hours[0]?.close || "7:30 PM"}`}
+                </span>
               </div>
               <div className="flex justify-between gap-4 border-b border-dashed border-[#e1e8e3] pb-1.5">
                 <span>Fri – Sat</span>
-                <span className="font-semibold text-[#023016]">10:00 AM – 6:30 PM</span>
+                <span className="font-semibold text-[#023016]">
+                  {settings.hours[4]?.closed
+                    ? "Closed"
+                    : `${settings.hours[4]?.open || "10:00 AM"} – ${settings.hours[4]?.close || "6:30 PM"}`}
+                </span>
               </div>
               <div className="flex justify-between gap-4">
                 <span>Sunday</span>
-                <span className="font-semibold text-[#6b7d72]">Closed</span>
+                <span className="font-semibold text-[#6b7d72]">
+                  {settings.hours[6]?.closed
+                    ? "Closed"
+                    : `${settings.hours[6]?.open} – ${settings.hours[6]?.close}`}
+                </span>
               </div>
             </div>
           </div>
@@ -259,13 +277,13 @@ export function Footer() {
               Visit Our Showroom
             </h4>
             <p className="mt-3.5 text-[14px] leading-relaxed text-[#43574b]">
-              {DEALERSHIP.addressLine1}
+              {settings.addressLine1}
               <br />
-              {DEALERSHIP.city}, {DEALERSHIP.province} {DEALERSHIP.postalCode}
+              {settings.city}, {settings.province} {settings.postalCode}
             </p>
             <div className="mt-4 flex flex-col gap-2 text-[14px] font-semibold text-[#023016]">
               <a
-                href={DEALERSHIP.mapsDirectionsUrl}
+                href={settings.mapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-[#b08831]"
@@ -290,7 +308,7 @@ export function Footer() {
             </h4>
             <div className="mt-4 flex items-center gap-3">
               <a
-                href={DEALERSHIP.social.facebook}
+                href={settings.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Prince Motors on Facebook"
@@ -301,7 +319,7 @@ export function Footer() {
                 </svg>
               </a>
               <a
-                href={DEALERSHIP.social.instagram}
+                href={settings.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Prince Motors on Instagram"
@@ -321,14 +339,24 @@ export function Footer() {
         {/* Bottom Legal Bar */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-[#e1e8e3] pt-6 text-[12.5px] text-[#6b7d72] sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {DEALERSHIP.legalName} All rights reserved. Prices are in CAD + HST &amp; licensing.
+            © {new Date().getFullYear()} {settings.legalName} All rights reserved. Prices are in CAD + HST &amp; licensing.
           </p>
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-[#023016]">
               Privacy Policy
             </Link>
             <span>•</span>
-            <span>Mississauga, Ontario</span>
+            <span>
+              {settings.city}, {settings.province}
+            </span>
+            <span>•</span>
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1 font-semibold text-[#023016]/80 hover:text-[#b08831]"
+            >
+              <Lock className="h-3 w-3 text-[#b08831]" />
+              Owner Portal
+            </Link>
           </div>
         </div>
       </div>
