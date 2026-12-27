@@ -34,6 +34,8 @@
 }
 
 :root {
+  --font-jakarta: "Plus Jakarta Sans";
+  --font-cormorant: "Cormorant Garamond";
   --pm-white: #ffffff;
   --pm-porcelain: #f7f9f7;
   --pm-pearl: #eff3f0;

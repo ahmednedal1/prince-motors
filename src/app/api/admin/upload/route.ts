@@ -68,6 +68,21 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true, url: pub.publicUrl });
     }
 
+    if (process.env.VERCEL) {
+      if (file.type.startsWith("image/") && file.size <= 2 * 1024 * 1024) {
+        const dataUrl = `data:${file.type};base64,${bytes.toString("base64")}`;
+        return NextResponse.json({ ok: true, url: dataUrl });
+      }
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Connect Supabase Storage environment variables in Vercel Project Settings to upload videos or images larger than 2 MB.",
+        },
+        { status: 400 }
+      );
+    }
+
     // Local Studio upload -> public/uploads/
     const uploadsDir = path.join(process.cwd(), "public", "uploads");
     await fs.mkdir(uploadsDir, { recursive: true });

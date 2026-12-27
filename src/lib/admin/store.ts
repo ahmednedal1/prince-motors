@@ -1,4 +1,5 @@
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 import { SEED_REVIEWS, SEED_VEHICLES } from "@/lib/data/vehicles";
 import { SEED_MAINTENANCE_SERVICES } from "@/lib/data/maintenance";
@@ -25,7 +26,9 @@ export interface LocalStoreData {
   maintenanceServices: MaintenanceService[];
 }
 
-const STORE_DIR = path.join(process.cwd(), ".data");
+const STORE_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "prince-motors-data")
+  : path.join(process.cwd(), ".data");
 const STORE_PATH = path.join(STORE_DIR, "prince-motors-store.json");
 
 const INITIAL_LEADS: AdminLead[] = [

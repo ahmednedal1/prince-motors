@@ -1,25 +1,10 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { GarageProvider } from "@/components/providers/GarageProvider";
 import { SiteSettingsProvider } from "@/components/providers/SiteSettingsProvider";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { getSiteSettings } from "@/lib/supabase/repository";
 import { DEALERSHIP } from "@/lib/dealership";
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +14,7 @@ export const metadata: Metadata = {
     template: `%s | ${DEALERSHIP.name}`,
   },
   description:
-    "Buy or sell your next vehicle online or in person at Prince Motors in Mississauga, Ontario. Curated Ford F-Series, luxury SUVs & everyday vehicles with 2-minute pre-approval.",
+    "Buy or sell your next vehicle online or in person at Prince Motors in Mississauga, Ontario. Curated American Muscle, Ford F-Series, luxury SUVs, and full Prince Auto Care maintenance with 2-minute pre-approval.",
   icons: {
     icon: "/images/prince-motors-crest.png",
   },
@@ -43,11 +28,19 @@ export default async function RootLayout({
   const settings = await getSiteSettings();
 
   return (
-    <html
-      lang="en"
-      className={`${jakarta.variable} ${cormorant.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        />
+      </head>
       <body className="min-h-screen bg-white text-[#0a1d12] antialiased selection:bg-[#023016] selection:text-[#e2c069]">
         <SiteSettingsProvider settings={settings}>
           <GarageProvider>
