@@ -16,6 +16,7 @@ const CATEGORY_TO_TABLE: Record<LeadCategory, string> = {
   financing_application: "financing_applications",
   sell_car: "sell_car_requests",
   test_drive: "test_drive_bookings",
+  service_booking: "service_bookings",
   contact: "contact_messages",
 };
 
@@ -27,11 +28,12 @@ export async function GET() {
 
   if (isSupabaseServerConfigured()) {
     const supabase = await getSupabaseServerClient();
-    const [inq, fin, sell, td, msg] = await Promise.all([
+    const [inq, fin, sell, td, srv, msg] = await Promise.all([
       supabase!.from("vehicle_inquiries").select("*").order("created_at", { ascending: false }).limit(50),
       supabase!.from("financing_applications").select("*").order("created_at", { ascending: false }).limit(50),
       supabase!.from("sell_car_requests").select("*").order("created_at", { ascending: false }).limit(50),
       supabase!.from("test_drive_bookings").select("*").order("created_at", { ascending: false }).limit(50),
+      supabase!.from("service_bookings").select("*").order("created_at", { ascending: false }).limit(50),
       supabase!.from("contact_messages").select("*").order("created_at", { ascending: false }).limit(50),
     ]);
 
@@ -79,6 +81,18 @@ export async function GET() {
         email: r.email,
         phone: r.phone,
         summary: `Test Drive: ${r.vehicle_title} on ${r.preferred_date} (${r.preferred_time})`,
+        details: r,
+        status: (r.status || "new") as LeadStatus,
+        internalNotes: r.internal_notes || "",
+        createdAt: r.created_at,
+      })),
+      ...(srv.data || []).map((r) => ({
+        id: r.id,
+        category: "service_booking" as const,
+        name: r.full_name,
+        email: r.email,
+        phone: r.phone,
+        summary: `Service: ${Array.isArray(r.selected_services) ? r.selected_services.join(", ") : "Maintenance"} — ${r.vehicle_year || ""} ${r.vehicle_make} ${r.vehicle_model}`.trim(),
         details: r,
         status: (r.status || "new") as LeadStatus,
         internalNotes: r.internal_notes || "",

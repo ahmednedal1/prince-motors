@@ -157,6 +157,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/maintenance"
+                  className="transition hover:text-[#023016]"
+                >
+                  Maintenance &amp; Pricing
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/test-drive"
                   className="transition hover:text-[#023016]"
                 >

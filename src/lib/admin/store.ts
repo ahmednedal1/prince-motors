@@ -1,11 +1,13 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { SEED_REVIEWS, SEED_VEHICLES } from "@/lib/data/vehicles";
+import { SEED_MAINTENANCE_SERVICES } from "@/lib/data/maintenance";
 import {
   DEFAULT_CINEMA_SCENES,
   DEFAULT_SITE_SETTINGS,
 } from "@/lib/site-defaults";
 import type { Review, Vehicle } from "@/types/vehicle";
+import type { MaintenanceService } from "@/types/maintenance";
 import type {
   AdminLead,
   LeadCategory,
@@ -20,6 +22,7 @@ export interface LocalStoreData {
   reviews: (Review & { published?: boolean })[];
   settings: SiteSettings;
   leads: AdminLead[];
+  maintenanceServices: MaintenanceService[];
 }
 
 const STORE_DIR = path.join(process.cwd(), ".data");
@@ -70,6 +73,7 @@ function createDefaultStore(): LocalStoreData {
     reviews: SEED_REVIEWS.map((r) => ({ ...r, published: true })),
     settings: DEFAULT_SITE_SETTINGS,
     leads: INITIAL_LEADS,
+    maintenanceServices: SEED_MAINTENANCE_SERVICES,
   };
 }
 
@@ -99,6 +103,11 @@ export async function readLocalStore(): Promise<LocalStoreData> {
             : DEFAULT_CINEMA_SCENES,
       },
       leads: Array.isArray(parsed.leads) ? parsed.leads : INITIAL_LEADS,
+      maintenanceServices:
+        Array.isArray(parsed.maintenanceServices) &&
+        parsed.maintenanceServices.length > 0
+          ? parsed.maintenanceServices
+          : SEED_MAINTENANCE_SERVICES,
     };
   } catch {
     return createDefaultStore();
@@ -131,6 +140,11 @@ export async function appendLocalLead(
     summary = `Sell/Trade: ${payload.year || ""} ${payload.make || ""} ${payload.model || ""} (${payload.mileage || 0} km)`;
   } else if (category === "test_drive") {
     summary = `Test Drive: ${payload.vehicleTitle || "Vehicle"} on ${payload.preferredDate || ""} at ${payload.preferredTime || ""}`;
+  } else if (category === "service_booking") {
+    const svcs = Array.isArray(payload.selectedServices)
+      ? (payload.selectedServices as string[]).join(", ")
+      : "Maintenance Service";
+    summary = `Service: ${svcs} — ${payload.vehicleYear || ""} ${payload.vehicleMake || ""} ${payload.vehicleModel || ""}`.trim();
   } else if (category === "contact") {
     summary = String(payload.subject || "General Message");
   }

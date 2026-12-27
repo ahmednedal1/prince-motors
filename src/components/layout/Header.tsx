@@ -19,6 +19,7 @@ import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
 
 const NAV_LINKS = [
   { href: "/vehicles", label: "Inventory", highlight: false },
+  { href: "/maintenance", label: "Maintenance", highlight: false },
   { href: "/financing", label: "Get Pre-Approved", highlight: true },
   { href: "/sell-your-car", label: "Sell Your Car", highlight: false },
   { href: "/about-us", label: "About Us", highlight: false },
@@ -55,11 +56,11 @@ export function Header() {
       {/* Ultra-thin 2px Burnished Gold top accent bar */}
       <div className="h-[2px] w-full bg-gradient-to-r from-[#023016] via-[#b08831] to-[#023016]" />
 
-      <div className="mx-auto flex h-[74px] max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[74px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Left: Prince Motors Crest + Wordmark */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 focus:outline-none"
+          className="group flex shrink-0 items-center gap-2.5 focus:outline-none"
           aria-label="Prince Motors Home"
         >
           <img
@@ -82,7 +83,7 @@ export function Header() {
         {/* Center: Flat Desktop Navigation (matching AutoCity clarity + luxury polish) */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-4 lg:flex xl:gap-7"
         >
           {NAV_LINKS.map((item) => {
             const isActive =
@@ -93,7 +94,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="pm-gold-shimmer inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[14px] font-bold tracking-wide text-white shadow-[0_8px_20px_rgba(176,136,49,0.34)] transition-transform hover:-translate-y-0.5"
+                  className="pm-gold-shimmer inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-bold tracking-wide text-white shadow-[0_8px_20px_rgba(176,136,49,0.34)] transition-transform hover:-translate-y-0.5 xl:px-5 xl:py-2.5 xl:text-[14px]"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   {item.label}
@@ -105,7 +106,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative py-1 text-[14.5px] font-semibold transition-colors ${
+                className={`relative whitespace-nowrap py-1 text-[13.5px] font-semibold transition-colors xl:text-[14.5px] ${
                   isActive
                     ? "text-[#023016]"
                     : "text-[#023016]/80 hover:text-[#023016]"
@@ -125,7 +126,7 @@ export function Header() {
         </nav>
 
         {/* Right: Utility Actions + Call Us Pill */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2 xl:gap-2.5">
           {compareVehicles.length > 0 ? (
             <button
               type="button"

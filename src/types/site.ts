@@ -59,6 +59,7 @@ export type LeadCategory =
   | "financing_application"
   | "sell_car"
   | "test_drive"
+  | "service_booking"
   | "contact";
 
 export interface AdminLead {

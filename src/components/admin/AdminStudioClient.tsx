@@ -19,13 +19,21 @@ import {
   Star,
   Trash2,
   UploadCloud,
+  Wrench,
 } from "lucide-react";
 import type { Vehicle } from "@/types/vehicle";
 import type { AdminLead, LeadCategory, LeadStatus, SiteSettings } from "@/types/site";
+import type { MaintenanceService } from "@/types/maintenance";
 import { formatCurrency, formatNumber } from "@/lib/dealership";
 import { VehicleEditorModal } from "@/components/admin/VehicleEditorModal";
 
-type AdminTab = "overview" | "inventory" | "settings" | "reviews" | "leads";
+type AdminTab =
+  | "overview"
+  | "inventory"
+  | "maintenance"
+  | "settings"
+  | "reviews"
+  | "leads";
 
 interface AdminReview {
   id: string;
@@ -45,6 +53,7 @@ interface AdminStudioClientProps {
   initialSettings: SiteSettings;
   initialReviews: AdminReview[];
   initialLeads: AdminLead[];
+  initialMaintenanceServices: MaintenanceService[];
 }
 
 export function AdminStudioClient({
@@ -54,12 +63,16 @@ export function AdminStudioClient({
   initialSettings,
   initialReviews,
   initialLeads,
+  initialMaintenanceServices,
 }: AdminStudioClientProps) {
   const router = useRouter();
   const videoUploadRef = useRef<HTMLInputElement | null>(null);
 
   const [activeTab, setActiveTab] = useState<AdminTab>("inventory");
   const [vehicles, setVehicles] = useState<Vehicle[]>(initialVehicles);
+  const [maintenanceServices, setMaintenanceServices] = useState<
+    MaintenanceService[]
+  >(initialMaintenanceServices);
   const [settings, setSettings] = useState<SiteSettings>(initialSettings);
   const [reviews, setReviews] = useState<AdminReview[]>(initialReviews);
   const [leads, setLeads] = useState<AdminLead[]>(initialLeads);
@@ -288,6 +301,17 @@ export function AdminStudioClient({
     }
   };
 
+  const handleSaveMaintenanceService = async (srv: MaintenanceService) => {
+    const res = await fetch("/api/admin/maintenance", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(srv),
+    });
+    if (res.ok) {
+      showNotice(`Saved maintenance pricing for ${srv.title}`);
+    }
+  };
+
   const visibleLeads = useMemo(
     () =>
       leadFilter === "all"
@@ -322,6 +346,7 @@ export function AdminStudioClient({
               [
                 ["overview", "Overview", LayoutDashboard, null],
                 ["inventory", "Inventory & Pricing", Car, vehicles.length],
+                ["maintenance", "Maintenance Pricing", Wrench, maintenanceServices.length],
                 ["settings", "Site Content & CMS", Settings, null],
                 ["reviews", "Client Reviews", Star, reviews.length],
                 ["leads", "Concierge CRM Leads", Inbox, metrics.unreadLeads || null],
@@ -388,6 +413,7 @@ export function AdminStudioClient({
             <h1 className="font-serif text-2xl font-bold text-[#023016]">
               {activeTab === "overview" && "Executive Dashboard"}
               {activeTab === "inventory" && "Inventory & Pricing Manager"}
+              {activeTab === "maintenance" && "Maintenance & Auto Care Pricing"}
               {activeTab === "settings" && "Full-Site Content & Settings CMS"}
               {activeTab === "reviews" && "Verified Client Reviews"}
               {activeTab === "leads" && "Concierge Leads CRM"}
@@ -404,6 +430,7 @@ export function AdminStudioClient({
             >
               <option value="overview">Overview</option>
               <option value="inventory">Inventory ({vehicles.length})</option>
+              <option value="maintenance">Maintenance ({maintenanceServices.length})</option>
               <option value="settings">Site Settings CMS</option>
               <option value="reviews">Reviews ({reviews.length})</option>
               <option value="leads">Leads ({leads.length})</option>
@@ -777,6 +804,102 @@ export function AdminStudioClient({
                     </tbody>
                   </table>
                 </div>
+              </div>
+            </div>
+          ) : null}
+
+          {/* ================================================================
+              TAB 2B: MAINTENANCE SERVICES & PRICING EDITOR
+             ================================================================ */}
+          {activeTab === "maintenance" ? (
+            <div className="max-w-5xl space-y-4">
+              <p className="text-sm text-[#43574b]">
+                Edit any of the 10 Prince Auto Care maintenance service prices, descriptions, or notes — updates publish live to the homepage and <code>/maintenance</code>.
+              </p>
+              <div className="space-y-3">
+                {maintenanceServices.map((srv, idx) => (
+                  <div
+                    key={srv.id}
+                    className="rounded-2xl border border-[#e1e8e3] bg-white p-5 shadow-xs"
+                  >
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-center">
+                      <div className="sm:col-span-4">
+                        <span className="text-[10.5px] font-bold tracking-wider text-[#b08831] uppercase">
+                          {srv.number} • {srv.category}
+                        </span>
+                        <input
+                          type="text"
+                          value={srv.title}
+                          onChange={(e) => {
+                            const next = [...maintenanceServices];
+                            next[idx] = { ...next[idx], title: e.target.value };
+                            setMaintenanceServices(next);
+                          }}
+                          className="mt-1 w-full rounded-lg border border-[#e1e8e3] bg-[#f7f9f7] px-3 py-1.5 text-sm font-bold text-[#023016]"
+                        />
+                      </div>
+                      <div className="sm:col-span-3">
+                        <label className="block text-[10px] font-bold text-[#6b7d72] uppercase">
+                          Displayed Price Label
+                        </label>
+                        <input
+                          type="text"
+                          value={srv.priceDisplay}
+                          onChange={(e) => {
+                            const next = [...maintenanceServices];
+                            next[idx] = {
+                              ...next[idx],
+                              priceDisplay: e.target.value,
+                            };
+                            setMaintenanceServices(next);
+                          }}
+                          className="mt-1 w-full rounded-lg border border-[#e1e8e3] bg-[#fbf6e9] px-3 py-1.5 text-sm font-extrabold text-[#023016]"
+                        />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="block text-[10px] font-bold text-[#6b7d72] uppercase">
+                          Base $ (CAD)
+                        </label>
+                        <input
+                          type="number"
+                          value={srv.basePrice}
+                          onChange={(e) => {
+                            const next = [...maintenanceServices];
+                            next[idx] = {
+                              ...next[idx],
+                              basePrice: Number(e.target.value),
+                            };
+                            setMaintenanceServices(next);
+                          }}
+                          className="mt-1 w-full rounded-lg border border-[#e1e8e3] bg-[#f7f9f7] px-3 py-1.5 text-sm font-bold text-[#023016]"
+                        />
+                      </div>
+                      <div className="flex items-end justify-end sm:col-span-3">
+                        <button
+                          type="button"
+                          onClick={() => handleSaveMaintenanceService(srv)}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#023016] px-5 py-2 text-xs font-bold text-white hover:bg-[#064b24]"
+                        >
+                          <Save className="h-3.5 w-3.5 text-[#e2c069]" />
+                          Save Service
+                        </button>
+                      </div>
+                    </div>
+                    <input
+                      type="text"
+                      value={srv.description}
+                      onChange={(e) => {
+                        const next = [...maintenanceServices];
+                        next[idx] = {
+                          ...next[idx],
+                          description: e.target.value,
+                        };
+                        setMaintenanceServices(next);
+                      }}
+                      className="mt-3 w-full rounded-lg border border-[#eff3f0] bg-[#f7f9f7] px-3 py-1.5 text-xs text-[#43574b]"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           ) : null}
@@ -1263,6 +1386,7 @@ export function AdminStudioClient({
                     ["financing_application", "Financing"],
                     ["sell_car", "Sell / Trade-In"],
                     ["test_drive", "Test Drives"],
+                    ["service_booking", "Maintenance"],
                     ["contact", "Contact"],
                   ] as const
                 ).map(([key, label]) => (

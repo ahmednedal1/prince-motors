@@ -18,9 +18,11 @@ import {
   Star,
 } from "lucide-react";
 import type { Review, Vehicle } from "@/types/vehicle";
+import type { MaintenanceService } from "@/types/maintenance";
 import { DEALERSHIP } from "@/lib/dealership";
 import { FSeriesCinemaIntro } from "@/components/hero/FSeriesCinemaIntro";
 import { FSeriesModelsShowcase } from "@/components/home/FSeriesModelsShowcase";
+import { MaintenanceShowcase } from "@/components/home/MaintenanceShowcase";
 import { VehicleCard } from "@/components/vehicles/VehicleCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
@@ -29,6 +31,7 @@ interface HomeClientProps {
   featuredVehicles: Vehicle[];
   totalInventoryCount: number;
   reviews: Review[];
+  maintenanceServices: MaintenanceService[];
 }
 
 type HomeFilterKey =
@@ -89,6 +92,7 @@ export function HomeClient({
   featuredVehicles,
   totalInventoryCount,
   reviews,
+  maintenanceServices,
 }: HomeClientProps) {
   const router = useRouter();
   const settings = useSiteSettings();
@@ -340,6 +344,7 @@ export function HomeClient({
           {[
             { label: "F-Series Lineup", href: "#f-series" },
             { label: "Featured Inventory", href: "#inventory" },
+            { label: "Maintenance & Auto Care", href: "#maintenance" },
             { label: "Why Prince Motors", href: "#why-prince" },
             { label: "Financing", href: "#financing-split" },
             { label: "Visit Showroom", href: "#visit-showroom" },
@@ -493,6 +498,11 @@ export function HomeClient({
           </div>
         </div>
       </section>
+
+      {/* ====================================================================
+          SECTION 2B: MAINTENANCE & AUTO CARE (ALL 10 PRINCE AUTO CARE SERVICES)
+         ==================================================================== */}
+      <MaintenanceShowcase services={maintenanceServices} />
 
       {/* ====================================================================
           SECTION 3: WHY DRIVERS CHOOSE PRINCE MOTORS (20% DEEP LOGO GREEN BAND)

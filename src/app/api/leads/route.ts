@@ -7,6 +7,7 @@ type LeadType =
   | "financing_application"
   | "sell_car"
   | "test_drive"
+  | "service_booking"
   | "contact";
 
 function isUuid(val: unknown): val is string {
@@ -141,6 +142,29 @@ export async function POST(request: Request) {
           ),
           preferred_time: String(payload.preferredTime || "2:00 PM"),
           comments: payload.comments ? String(payload.comments).trim() : null,
+        };
+        break;
+
+      case "service_booking":
+        tableName = "service_bookings";
+        record = {
+          full_name: String(payload.fullName || "").trim(),
+          email: String(payload.email || "").trim(),
+          phone: String(payload.phone || "").trim(),
+          vehicle_year: payload.vehicleYear ? Number(payload.vehicleYear) : null,
+          vehicle_make: String(payload.vehicleMake || "").trim(),
+          vehicle_model: String(payload.vehicleModel || "").trim(),
+          selected_services: Array.isArray(payload.selectedServices)
+            ? payload.selectedServices
+            : [],
+          estimated_total: Number(payload.estimatedTotal || 0),
+          preferred_date: payload.preferredDate
+            ? String(payload.preferredDate)
+            : null,
+          preferred_time: payload.preferredTime
+            ? String(payload.preferredTime)
+            : null,
+          notes: payload.notes ? String(payload.notes).trim() : null,
         };
         break;
 

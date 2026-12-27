@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { SEED_REVIEWS, SEED_VEHICLES } from "@/lib/data/vehicles";
+import { SEED_MAINTENANCE_SERVICES } from "@/lib/data/maintenance";
 import {
   DEFAULT_SITE_SETTINGS,
   readLocalStore,
@@ -10,6 +11,7 @@ import {
 } from "@/lib/supabase/server";
 import type { Review, Vehicle, VehicleFeatures } from "@/types/vehicle";
 import type { SiteSettings } from "@/types/site";
+import type { MaintenanceService } from "@/types/maintenance";
 
 interface DbVehicleRow {
   id: string;
@@ -263,3 +265,46 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
     return DEFAULT_SITE_SETTINGS;
   }
 });
+
+export const getMaintenanceServices = cache(
+  async (): Promise<MaintenanceService[]> => {
+    try {
+      if (isSupabaseServerConfigured()) {
+        const supabase = await getSupabaseServerClient();
+        if (supabase) {
+          const { data, error } = await supabase
+            .from("maintenance_services")
+            .select("*")
+            .eq("active", true)
+            .order("sort_order", { ascending: true });
+          if (!error && data && data.length > 0) {
+            return data.map((r) => ({
+              id: r.id,
+              number: r.number,
+              slug: r.slug,
+              title: r.title,
+              pricingTitle: r.pricing_title,
+              category: r.category,
+              priceDisplay: r.price_display,
+              basePrice: Number(r.base_price),
+              priceType: r.price_type,
+              priceNote: r.price_note,
+              description: r.description,
+              whenToBook: r.when_to_book,
+              whatToExpect: Array.isArray(r.what_to_expect)
+                ? r.what_to_expect
+                : [],
+              active: r.active,
+              sortOrder: r.sort_order,
+            }));
+          }
+        }
+      }
+
+      const store = await readLocalStore();
+      return store.maintenanceServices.filter((s) => s.active !== false);
+    } catch {
+      return SEED_MAINTENANCE_SERVICES;
+    }
+  }
+);

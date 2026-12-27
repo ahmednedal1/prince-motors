@@ -12,6 +12,8 @@ import { SEED_VEHICLES } from "@/lib/data/vehicles";
 import { AdminStudioClient } from "@/components/admin/AdminStudioClient";
 import type { AdminLead, LeadStatus } from "@/types/site";
 import type { Vehicle } from "@/types/vehicle";
+import type { MaintenanceService } from "@/types/maintenance";
+import { SEED_MAINTENANCE_SERVICES } from "@/lib/data/maintenance";
 
 export const dynamic = "force-dynamic";
 
@@ -38,19 +40,42 @@ export default async function AdminPage() {
     published?: boolean;
   }[] = [];
   let leads: AdminLead[] = [];
+  let maintenanceServices: MaintenanceService[] = SEED_MAINTENANCE_SERVICES;
   const settings = await getSiteSettings();
 
   if (isSupabaseServerConfigured()) {
     const supabase = await getSupabaseServerClient();
-    const [vRes, rRes, inq, fin, sell, td, msg] = await Promise.all([
+    const [vRes, rRes, mRes, inq, fin, sell, td, srv, msg] = await Promise.all([
       supabase!.from("vehicles").select("*").order("created_at", { ascending: false }),
       supabase!.from("reviews").select("*").order("sort_order", { ascending: true }),
+      supabase!.from("maintenance_services").select("*").order("sort_order", { ascending: true }),
       supabase!.from("vehicle_inquiries").select("*").order("created_at", { ascending: false }).limit(50),
       supabase!.from("financing_applications").select("*").order("created_at", { ascending: false }).limit(50),
       supabase!.from("sell_car_requests").select("*").order("created_at", { ascending: false }).limit(50),
       supabase!.from("test_drive_bookings").select("*").order("created_at", { ascending: false }).limit(50),
+      supabase!.from("service_bookings").select("*").order("created_at", { ascending: false }).limit(50),
       supabase!.from("contact_messages").select("*").order("created_at", { ascending: false }).limit(50),
     ]);
+
+    if (mRes.data && mRes.data.length > 0) {
+      maintenanceServices = mRes.data.map((r) => ({
+        id: r.id,
+        number: r.number,
+        slug: r.slug,
+        title: r.title,
+        pricingTitle: r.pricing_title,
+        category: r.category,
+        priceDisplay: r.price_display,
+        basePrice: Number(r.base_price),
+        priceType: r.price_type,
+        priceNote: r.price_note,
+        description: r.description,
+        whenToBook: r.when_to_book,
+        whatToExpect: Array.isArray(r.what_to_expect) ? r.what_to_expect : [],
+        active: r.active,
+        sortOrder: r.sort_order,
+      }));
+    }
 
     vehicles = (vRes.data || []).map((row) => ({
       id: String(row.id),
@@ -151,6 +176,18 @@ export default async function AdminPage() {
         internalNotes: r.internal_notes || "",
         createdAt: r.created_at,
       })),
+      ...(srv.data || []).map((r) => ({
+        id: r.id,
+        category: "service_booking" as const,
+        name: r.full_name,
+        email: r.email,
+        phone: r.phone,
+        summary: `Service: ${Array.isArray(r.selected_services) ? r.selected_services.join(", ") : "Maintenance"}`,
+        details: r,
+        status: (r.status || "new") as LeadStatus,
+        internalNotes: r.internal_notes || "",
+        createdAt: r.created_at,
+      })),
       ...(msg.data || []).map((r) => ({
         id: r.id,
         category: "contact" as const,
@@ -172,6 +209,7 @@ export default async function AdminPage() {
     vehicles = local.vehicles;
     reviews = local.reviews;
     leads = local.leads;
+    maintenanceServices = local.maintenanceServices;
   }
 
   return (
@@ -182,6 +220,7 @@ export default async function AdminPage() {
       initialSettings={settings}
       initialReviews={reviews}
       initialLeads={leads}
+      initialMaintenanceServices={maintenanceServices}
     />
   );
 }
