@@ -42,8 +42,8 @@ const MUSCLE_SCENES: CinemaScene[] = [
     stat: "486 HP • 5.0L COYOTE V8 • BRONZE PACKAGE",
     price: "$56,990",
     vehicleSlug: "2024-ford-mustang-gt-s650-fastback",
-    panFrom: { scale: 1.03, x: "0%", y: "-1%" },
-    panTo: { scale: 1.1, x: "-1.2%", y: "-2%" },
+    panFrom: { scale: 1.0, x: "0%", y: "0%" },
+    panTo: { scale: 1.03, x: "-0.4%", y: "0%" },
   },
   {
     id: "prince-crown",
@@ -63,11 +63,11 @@ const MUSCLE_SCENES: CinemaScene[] = [
     image: "/images/vehicles/dodge-challenger-hellcat.jpg",
     badge: "SUPERCHARGED MUSCLE • 2023 DODGE CHALLENGER SRT",
     title: "2023 Dodge Challenger SRT Hellcat",
-    stat: "717 HP • 6.2L SUPERCHARGED HEMI V8 • BREMBO",
+    stat: "717 HP • 6.2L SUPERCHARGED HEMI V8 • WIDEBODY",
     price: "$86,900",
     vehicleSlug: "2023-dodge-challenger-srt-hellcat",
-    panFrom: { scale: 1.09, x: "1.4%", y: "-1%" },
-    panTo: { scale: 1.02, x: "-1%", y: "-1%" },
+    panFrom: { scale: 1.03, x: "0.4%", y: "0%" },
+    panTo: { scale: 1.0, x: "-0.3%", y: "0%" },
   },
   {
     id: "corvette-c8",
@@ -80,8 +80,8 @@ const MUSCLE_SCENES: CinemaScene[] = [
     stat: "495 HP • 6.2L MID-ENGINE LT2 V8 • Z51 PACKAGE",
     price: "$92,900",
     vehicleSlug: "2024-chevrolet-corvette-stingray-c8-z51",
-    panFrom: { scale: 1.03, x: "-1%", y: "-1%" },
-    panTo: { scale: 1.1, x: "1.2%", y: "-2%" },
+    panFrom: { scale: 1.0, x: "-0.3%", y: "0%" },
+    panTo: { scale: 1.03, x: "0.4%", y: "0%" },
   },
   {
     id: "camaro-ss",
@@ -94,8 +94,8 @@ const MUSCLE_SCENES: CinemaScene[] = [
     stat: "455 HP • 6.2L LT1 V8 • MAGNETIC RIDE CONTROL",
     price: "$54,990",
     vehicleSlug: "2024-chevrolet-camaro-2ss-coupe",
-    panFrom: { scale: 1.08, x: "-1%", y: "-1%" },
-    panTo: { scale: 1.02, x: "1%", y: "-1%" },
+    panFrom: { scale: 1.03, x: "-0.3%", y: "0%" },
+    panTo: { scale: 1.0, x: "0.3%", y: "0%" },
   },
   {
     id: "prince-motors",
@@ -174,7 +174,7 @@ export function FSeriesCinemaIntro() {
   return (
     <div className="group relative overflow-hidden rounded-3xl border border-[#023016]/18 bg-[#023016] shadow-[0_28px_80px_rgba(2,48,22,0.22)]">
       {/* FULL-BLEED 16:9 AMERICAN MUSCLE CINEMA STAGE */}
-      <div className="relative aspect-[16/10.5] w-full overflow-hidden sm:aspect-[16/8.8] lg:aspect-[16/8.2]">
+      <div className="relative aspect-[16/9.2] w-full overflow-hidden sm:aspect-[16/9] lg:aspect-[16/8.8]">
         <AnimatePresence mode="wait">
           {/* SCENE KIND: FULL-BLEED AMERICAN MUSCLE CAR PHOTO */}
           {activeScene.kind === "photo" && activeScene.image ? (
@@ -195,7 +195,7 @@ export function FSeriesCinemaIntro() {
                   duration: activeScene.durationMs / 1000,
                   ease: "linear",
                 }}
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-cover object-[50%_56%]"
               />
 
               {/* Subtle Golden Anamorphic Lens Sweep */}
