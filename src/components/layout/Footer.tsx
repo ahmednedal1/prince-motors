@@ -345,22 +345,25 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#e1e8e3] pt-6 text-[12.5px] text-[#6b7d72] sm:flex-row">
-          <p>
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-[#e1e8e3] pt-6 text-[12.5px] text-[#6b7d72] sm:flex-row sm:items-center">
+          <p className="leading-relaxed">
             © {new Date().getFullYear()} {settings.legalName} All rights reserved. Prices are in CAD + HST &amp; licensing.
           </p>
-          <div className="flex items-center gap-4">
-            <Link href="/privacy-policy" className="hover:text-[#023016]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] sm:text-[12.5px]">
+            <Link
+              href="/privacy-policy"
+              className="whitespace-nowrap hover:text-[#023016]"
+            >
               Privacy Policy
             </Link>
-            <span>•</span>
-            <span>
+            <span aria-hidden className="text-[#c8d4cc]">|</span>
+            <span className="whitespace-nowrap">
               {settings.city}, {settings.province}
             </span>
-            <span>•</span>
+            <span aria-hidden className="text-[#c8d4cc]">|</span>
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1 font-semibold text-[#023016]/80 hover:text-[#b08831]"
+              className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-[#023016]/80 hover:text-[#b08831]"
             >
               <Lock className="h-3 w-3 text-[#b08831]" />
               Owner Portal

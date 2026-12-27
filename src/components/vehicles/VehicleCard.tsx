@@ -167,24 +167,24 @@ export function VehicleCard({
 
         {/* Pricing Block */}
         <div className="mt-auto pt-4">
-          <div className="flex items-end justify-between gap-2">
-            <div>
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div className="min-w-0">
               {vehicle.originalPrice && vehicle.originalPrice > vehicle.price ? (
                 <span className="block text-xs font-medium text-[#8a9990] line-through tabular-nums">
                   {formatCurrency(vehicle.originalPrice)}
                 </span>
               ) : null}
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-[22px] font-extrabold tracking-tight text-[#023016] tabular-nums">
+              <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                <span className="text-[21px] font-extrabold tracking-tight text-[#023016] tabular-nums sm:text-[22px]">
                   {formatCurrency(vehicle.price)}
                 </span>
-                <span className="text-[11px] font-medium text-[#6b7d72]">
+                <span className="whitespace-nowrap text-[11px] font-medium text-[#6b7d72]">
                   + tax &amp; lic
                 </span>
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#b08831]/30 bg-[#fbf6e9] px-2.5 py-1 text-right">
+            <div className="shrink-0 rounded-lg border border-[#b08831]/30 bg-[#fbf6e9] px-2.5 py-1 text-right">
               <span className="block text-[9.5px] font-bold tracking-wider text-[#8f6c23] uppercase">
                 Est. Bi-Weekly
               </span>

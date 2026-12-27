@@ -131,35 +131,31 @@ export function FSeriesModelsShowcase() {
           </div>
         </Reveal>
 
-        {/* 2-Up Expandable Split Showcase (Ford.com/f-series exact interactive chevron pattern!) */}
+        {/* 2-Up Expandable Split Showcase (Clean Photo Top + Non-Overlapping Emerald Dock Below) */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {FSERIES_MODELS.map((card, i) => {
             const isOpen = Boolean(expanded[card.id]);
             return (
               <Reveal key={card.id} delay={i * 0.08}>
-                <div className="group relative overflow-hidden rounded-3xl border border-[#e1e8e3] bg-[#023016] shadow-[0_22px_55px_rgba(2,48,22,0.12)]">
-                  <div className="relative aspect-[16/11] w-full overflow-hidden">
+                <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#e1e8e3] bg-[#023016] shadow-[0_22px_55px_rgba(2,48,22,0.12)]">
+                  {/* Unobstructed Truck Photography Stage */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#01210f]">
                     <img
                       src={card.image}
                       alt={card.name}
-                      className={`h-full w-full object-cover transition-all duration-700 ${
-                        isOpen
-                          ? "scale-105 brightness-[0.42]"
-                          : "group-hover:scale-105"
-                      }`}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#023016]/75 to-transparent" />
+                  </div>
 
-                    {/* Deep British Racing Green Scrim */}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#023016]/95 via-[#023016]/45 to-transparent" />
+                  {/* Clean Dedicated Emerald Editorial Panel (Zero Overlapping Text on Any Screen Size) */}
+                  <div className="pm-emerald-gradient flex flex-1 flex-col justify-between border-t border-[#b08831]/40 p-5 text-white sm:p-7">
+                    <div>
+                      <span className="inline-block rounded-full border border-[#b08831]/55 bg-[#01210f]/75 px-3 py-1 text-[10px] font-bold tracking-[0.13em] text-[#e2c069] uppercase sm:text-[10.5px]">
+                        {card.eyebrow}
+                      </span>
 
-                    {/* Top Pill */}
-                    <span className="absolute left-5 top-5 rounded-full border border-[#b08831]/55 bg-[#023016]/80 px-3.5 py-1 text-[10.5px] font-bold tracking-[0.14em] text-[#e2c069] uppercase backdrop-blur-md">
-                      {card.eyebrow}
-                    </span>
-
-                    {/* Bottom Expandable Editorial Panel */}
-                    <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
-                      <p className="text-xs font-bold tracking-[0.16em] text-[#e2c069] uppercase">
+                      <p className="mt-3 text-[11px] font-bold tracking-[0.14em] text-[#e2c069] uppercase sm:text-xs">
                         {card.headlineStat}
                       </p>
 
@@ -167,14 +163,14 @@ export function FSeriesModelsShowcase() {
                         type="button"
                         onClick={() => toggle(card.id)}
                         aria-expanded={isOpen}
-                        className="mt-1 flex w-full items-center justify-between gap-3 text-left focus:outline-none"
+                        className="mt-1.5 flex w-full items-center justify-between gap-3 text-left focus:outline-none"
                       >
-                        <h3 className="font-serif text-3xl font-bold text-white sm:text-4xl">
+                        <h3 className="font-serif text-[26px] font-bold leading-tight text-white sm:text-4xl">
                           {card.name}
                         </h3>
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-sm transition group-hover:border-[#e2c069] group-hover:text-[#e2c069]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition group-hover:border-[#e2c069] group-hover:text-[#e2c069] sm:h-10 sm:w-10">
                           <ChevronDown
-                            className={`h-5 w-5 transition-transform duration-300 ${
+                            className={`h-4 w-4 transition-transform duration-300 sm:h-5 sm:w-5 ${
                               isOpen ? "rotate-180" : ""
                             }`}
                           />
@@ -201,23 +197,23 @@ export function FSeriesModelsShowcase() {
                           </motion.div>
                         ) : null}
                       </AnimatePresence>
+                    </div>
 
-                      <div className="mt-5 flex flex-wrap items-center gap-4">
-                        <Link
-                          href={card.href}
-                          className="inline-flex items-center gap-2 rounded-full border border-[#e2c069] bg-white/10 px-6 py-2.5 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-[#b08831] hover:text-white"
-                        >
-                          {card.ctaLabel}
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => toggle(card.id)}
-                          className="text-xs font-semibold text-white/80 underline underline-offset-4 hover:text-[#e2c069]"
-                        >
-                          {isOpen ? "Hide Specs" : "View Specs & Powertrain"}
-                        </button>
-                      </div>
+                    <div className="mt-5 flex flex-wrap items-center gap-3.5 border-t border-white/15 pt-4">
+                      <Link
+                        href={card.href}
+                        className="inline-flex items-center gap-2 rounded-full border border-[#e2c069] bg-white/10 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#b08831] hover:text-white"
+                      >
+                        {card.ctaLabel}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => toggle(card.id)}
+                        className="text-xs font-semibold text-white/85 underline underline-offset-4 hover:text-[#e2c069]"
+                      >
+                        {isOpen ? "Hide Specs" : "View Specs & Powertrain"}
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -226,37 +222,38 @@ export function FSeriesModelsShowcase() {
           })}
         </div>
 
-        {/* 3-Up Performance & Capability Cards (Ford.com/f-series 3-column row!) */}
+        {/* 3-Up Performance & Capability Cards (Clean Photo Top + Readable Emerald Footer Below) */}
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
           {CAPABILITY_CARDS.map((item, idx) => (
             <Reveal key={item.id} delay={idx * 0.07}>
               <Link
                 href={item.href}
-                className="group relative block overflow-hidden rounded-3xl border border-[#e1e8e3] bg-[#023016] shadow-md"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#e1e8e3] bg-[#023016] shadow-md transition hover:-translate-y-1 hover:border-[#b08831]/60"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#01210f]">
                   <img
                     src={item.image}
                     alt={item.title}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#023016]/95 via-[#023016]/35 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                </div>
+                <div className="pm-emerald-gradient flex flex-1 flex-col justify-between border-t border-[#b08831]/35 p-5 text-white">
+                  <div>
                     <span className="text-[10.5px] font-bold tracking-[0.16em] text-[#e2c069] uppercase">
                       {item.subtitle}
                     </span>
-                    <h4 className="mt-1 font-serif text-2xl font-bold">
+                    <h4 className="mt-1 font-serif text-2xl font-bold leading-snug">
                       {item.title}
                     </h4>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-white/80">
+                    <p className="mt-2 text-xs leading-relaxed text-white/82">
                       {item.detail}
                     </p>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#e2c069]">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      Inspect Vehicle
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                    </span>
                   </div>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#e2c069]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Inspect Vehicle
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </div>
               </Link>
             </Reveal>

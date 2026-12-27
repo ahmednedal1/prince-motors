@@ -72,10 +72,10 @@ export function PaymentCalculator({
       className="overflow-hidden rounded-3xl border border-[#e1e8e3] bg-white shadow-[0_18px_48px_rgba(2,48,22,0.06)]"
     >
       {/* Top Emerald Summary Display */}
-      <div className="pm-emerald-gradient p-6 text-white sm:p-7">
-        <div className="flex items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.15em] text-[#e2c069] uppercase">
-            <Calculator className="h-4 w-4" />
+      <div className="pm-emerald-gradient p-5 text-white sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] text-[#e2c069] uppercase sm:text-xs">
+            <Calculator className="h-4 w-4 shrink-0" />
             <span>Ontario Payment Calculator</span>
           </div>
           <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/85">
@@ -83,13 +83,13 @@ export function PaymentCalculator({
           </span>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-4">
+        <div className="mt-4 flex flex-col items-start justify-between gap-4 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-baseline">
           <div>
             <p className="text-xs font-medium text-white/75">
               Estimated {result.frequencyLabel} Payment
             </p>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="font-serif text-5xl font-bold tracking-tight text-white tabular-nums">
+              <span className="font-serif text-4xl font-bold tracking-tight text-white tabular-nums sm:text-5xl">
                 {formatCurrency(result.paymentAmount)}
               </span>
               <span className="text-sm font-semibold text-[#e2c069]">
@@ -111,7 +111,7 @@ export function PaymentCalculator({
                 key={key}
                 type="button"
                 onClick={() => setFrequency(key)}
-                className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
+                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold transition ${
                   frequency === key
                     ? "bg-[#b08831] text-white shadow-sm"
                     : "text-white/80 hover:text-white"
@@ -124,22 +124,22 @@ export function PaymentCalculator({
         </div>
 
         {/* Breakdown Pills */}
-        <div className="mt-5 grid grid-cols-3 gap-2.5 border-t border-white/15 pt-4 text-xs">
-          <div>
-            <span className="block text-white/65">Amount Financed</span>
-            <span className="mt-0.5 block font-bold text-white tabular-nums">
+        <div className="mt-5 grid grid-cols-3 gap-2 border-t border-white/15 pt-4 text-[11px] sm:gap-2.5 sm:text-xs">
+          <div className="min-w-0">
+            <span className="block truncate text-white/65">Financed</span>
+            <span className="mt-0.5 block truncate font-bold text-white tabular-nums">
               {formatCurrency(result.principalFinanced)}
             </span>
           </div>
-          <div>
-            <span className="block text-white/65">Ontario HST</span>
-            <span className="mt-0.5 block font-bold text-white tabular-nums">
+          <div className="min-w-0">
+            <span className="block truncate text-white/65">Ontario HST</span>
+            <span className="mt-0.5 block truncate font-bold text-white tabular-nums">
               {formatCurrency(result.salesTax)}
             </span>
           </div>
-          <div>
-            <span className="block text-white/65">Cost of Borrowing</span>
-            <span className="mt-0.5 block font-bold text-[#e2c069] tabular-nums">
+          <div className="min-w-0">
+            <span className="block truncate text-white/65">Est. Interest</span>
+            <span className="mt-0.5 block truncate font-bold text-[#e2c069] tabular-nums">
               {formatCurrency(result.totalInterest)}
             </span>
           </div>
@@ -147,7 +147,7 @@ export function PaymentCalculator({
       </div>
 
       {/* Form Inputs (70% White luxury canvas) */}
-      <div className={`grid gap-4 p-6 sm:p-7 ${compact ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"}`}>
+      <div className={`grid gap-4 p-5 sm:p-7 ${compact ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"}`}>
         <div>
           <label className="block text-xs font-bold tracking-wide text-[#023016] uppercase">
             Vehicle Price (CAD)

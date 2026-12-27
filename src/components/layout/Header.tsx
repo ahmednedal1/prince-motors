@@ -47,7 +47,7 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full pt-[env(safe-area-inset-top,0px)] transition-all duration-300 ${
         scrolled
           ? "border-b border-[#e1e8e3] bg-white/95 shadow-[0_8px_30px_rgba(2,48,22,0.06)] backdrop-blur-xl"
           : "border-b border-[#e1e8e3]/80 bg-white"
@@ -56,26 +56,26 @@ export function Header() {
       {/* Ultra-thin 2px Burnished Gold top accent bar */}
       <div className="h-[2px] w-full bg-gradient-to-r from-[#023016] via-[#b08831] to-[#023016]" />
 
-      <div className="mx-auto flex h-[74px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[64px] max-w-[1320px] items-center justify-between gap-2 px-3.5 sm:h-[74px] sm:gap-3 sm:px-6 lg:px-8">
         {/* Left: Prince Motors Crest + Wordmark */}
         <Link
           href="/"
-          className="group flex shrink-0 items-center gap-2.5 focus:outline-none"
+          className="group flex shrink-0 items-center gap-2 focus:outline-none sm:gap-2.5"
           aria-label="Prince Motors Home"
         >
           <img
             src="/images/prince-motors-crest.png"
             alt="Prince Motors Crown Emblem"
-            className="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-11"
           />
           <div className="flex flex-col leading-none">
-            <span className="font-serif text-[22px] font-bold tracking-[0.14em] text-[#023016]">
+            <span className="font-serif text-[18px] font-bold tracking-[0.12em] text-[#023016] sm:text-[22px] sm:tracking-[0.14em]">
               PRINCE
             </span>
-            <span className="mt-0.5 flex items-center gap-1.5 text-[9.5px] font-semibold tracking-[0.34em] text-[#023016]/85">
-              <span className="h-[1px] w-3 bg-[#b08831]" />
+            <span className="mt-0.5 flex items-center gap-1 text-[8.5px] font-semibold tracking-[0.28em] text-[#023016]/85 sm:gap-1.5 sm:text-[9.5px] sm:tracking-[0.34em]">
+              <span className="h-[1px] w-2.5 bg-[#b08831] sm:w-3" />
               MOTORS
-              <span className="h-[1px] w-3 bg-[#b08831]" />
+              <span className="h-[1px] w-2.5 bg-[#b08831] sm:w-3" />
             </span>
           </div>
         </Link>
@@ -126,7 +126,7 @@ export function Header() {
         </nav>
 
         {/* Right: Utility Actions + Call Us Pill */}
-        <div className="flex shrink-0 items-center gap-2 xl:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 xl:gap-2.5">
           {compareVehicles.length > 0 ? (
             <button
               type="button"
@@ -143,7 +143,7 @@ export function Header() {
             href="/vehicles?saved=1"
             aria-label={`Saved vehicles (${savedIds.length})`}
             title="Saved Garage"
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#e1e8e3] bg-white text-[#023016] transition hover:border-[#b08831] hover:text-[#b08831]"
+            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#e1e8e3] bg-white text-[#023016] transition hover:border-[#b08831] hover:text-[#b08831] sm:h-10 sm:w-10"
           >
             <Heart
               className={`h-4 w-4 ${savedIds.length > 0 ? "fill-[#b08831] text-[#b08831]" : ""}`}
@@ -161,7 +161,7 @@ export function Header() {
             rel="noopener noreferrer"
             aria-label="Get directions to Prince Motors"
             title="Get directions"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e1e8e3] bg-white text-[#023016] transition hover:border-[#023016] hover:bg-[#f7f9f7]"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e1e8e3] bg-white text-[#023016] transition hover:border-[#023016] hover:bg-[#f7f9f7] sm:h-10 sm:w-10"
           >
             <MapPin className="h-4 w-4 text-[#023016]" />
           </a>
@@ -179,7 +179,7 @@ export function Header() {
           <a
             href={phoneHref}
             aria-label="Call Prince Motors"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#023016] text-white sm:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#023016] text-white sm:hidden"
           >
             <Phone className="h-4 w-4 text-[#c9a043]" />
           </a>
@@ -190,7 +190,7 @@ export function Header() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle Menu"
             aria-expanded={mobileOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e1e8e3] bg-white text-[#023016] transition hover:border-[#023016] lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e1e8e3] bg-white text-[#023016] transition hover:border-[#023016] sm:h-10 sm:w-10 lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />

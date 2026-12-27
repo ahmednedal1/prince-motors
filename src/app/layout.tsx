@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { GarageProvider } from "@/components/providers/GarageProvider";
 import { SiteSettingsProvider } from "@/components/providers/SiteSettingsProvider";
@@ -7,6 +7,13 @@ import { getSiteSettings } from "@/lib/supabase/repository";
 import { DEALERSHIP } from "@/lib/dealership";
 
 export const dynamic = "force-dynamic";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#023016",
+};
 
 export const metadata: Metadata = {
   title: {

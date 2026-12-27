@@ -324,7 +324,7 @@ export function VehicleDetailClient({
                 <ShowroomStageWrapper
                   images={vehicle.images}
                   vehicleTitle={fullTitle}
-                  heightClass="h-[360px] sm:h-[430px]"
+                  heightClass="h-[290px] sm:h-[430px]"
                   badgeLabel={`3D Studio Inspect • ${fullTitle} (${vehicle.exteriorColor})`}
                 />
               )}
@@ -383,9 +383,9 @@ export function VehicleDetailClient({
               <p className="mt-1.5 text-sm text-white/80">{vehicle.trim}</p>
 
               {/* Pricing Card inside Sidebar */}
-              <div className="mt-6 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
-                <div className="flex items-end justify-between gap-3">
-                  <div>
+              <div className="mt-6 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm sm:p-5">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <div className="min-w-0">
                     <span className="text-[11px] font-bold tracking-[0.14em] text-[#e2c069] uppercase">
                       Prince Motors Price
                     </span>
@@ -395,18 +395,18 @@ export function VehicleDetailClient({
                         {formatCurrency(vehicle.originalPrice)}
                       </span>
                     ) : null}
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-serif text-4xl font-bold text-white tabular-nums sm:text-5xl">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="font-serif text-[34px] font-bold text-white tabular-nums sm:text-5xl">
                         {formatCurrency(vehicle.price)}
                       </span>
-                      <span className="text-xs text-white/75">+ tax &amp; lic</span>
+                      <span className="whitespace-nowrap text-xs text-white/75">+ tax &amp; lic</span>
                     </div>
                   </div>
-                  <div className="rounded-xl bg-[#023016]/75 px-3.5 py-2 text-right ring-1 ring-[#b08831]/50">
+                  <div className="shrink-0 rounded-xl bg-[#023016]/75 px-3.5 py-2 text-right ring-1 ring-[#b08831]/50">
                     <span className="block text-[10px] font-bold tracking-wider text-[#e2c069] uppercase">
                       Est. Bi-Weekly
                     </span>
-                    <span className="text-xl font-extrabold text-white tabular-nums">
+                    <span className="text-lg font-extrabold text-white tabular-nums sm:text-xl">
                       ${biWeekly}
                     </span>
                   </div>

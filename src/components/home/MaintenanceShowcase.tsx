@@ -63,7 +63,7 @@ export function MaintenanceShowcase({
   return (
     <section
       id="maintenance"
-      className="border-y border-[#e1e8e3] bg-white py-20 sm:py-24"
+      className="border-y border-[#e1e8e3] bg-white py-14 sm:py-24"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         {/* Header Row */}
@@ -140,15 +140,15 @@ export function MaintenanceShowcase({
                   key={srv.id}
                   type="button"
                   onClick={() => setActiveId(srv.id)}
-                  className={`group flex w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all ${
+                  className={`group flex w-full items-center justify-between gap-2.5 rounded-2xl border px-3.5 py-3 text-left transition-all sm:gap-3 sm:px-4 sm:py-3.5 ${
                     selected
                       ? "border-[#b08831] bg-[#023016] text-white shadow-[0_14px_34px_rgba(2,48,22,0.18)]"
                       : "border-[#e1e8e3] bg-[#f7f9f7] text-[#023016] hover:border-[#b08831]/65 hover:bg-white"
                   }`}
                 >
-                  <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
                     <span
-                      className={`font-serif text-lg font-bold tabular-nums ${
+                      className={`font-serif text-base font-bold tabular-nums sm:text-lg ${
                         selected ? "text-[#e2c069]" : "text-[#b08831]"
                       }`}
                     >
@@ -156,7 +156,7 @@ export function MaintenanceShowcase({
                     </span>
                     <div className="min-w-0">
                       <p
-                        className={`truncate text-sm font-bold ${
+                        className={`truncate text-[13px] font-bold sm:text-sm ${
                           selected ? "text-white" : "text-[#023016]"
                         }`}
                       >
@@ -172,7 +172,7 @@ export function MaintenanceShowcase({
                     </div>
                   </div>
                   <span
-                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-extrabold tabular-nums ${
+                    className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-extrabold tabular-nums sm:px-3 sm:text-xs ${
                       selected
                         ? "bg-[#b08831] text-white"
                         : "bg-white text-[#023016] ring-1 ring-[#e1e8e3]"
@@ -187,7 +187,7 @@ export function MaintenanceShowcase({
 
           {/* RIGHT (7 cols): Elevated Emerald & Gold Active Service Spotlight Card */}
           <div className="lg:col-span-7">
-            <div className="pm-emerald-gradient relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#b08831]/50 p-7 text-white shadow-[0_26px_65px_rgba(2,48,22,0.18)] sm:p-10">
+            <div className="pm-emerald-gradient relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#b08831]/50 p-5 text-white shadow-[0_26px_65px_rgba(2,48,22,0.18)] sm:p-10">
               <img
                 src="/images/prince-motors-logo-light.png"
                 alt=""
@@ -204,8 +204,8 @@ export function MaintenanceShowcase({
                   transition={{ duration: 0.25 }}
                   className="relative"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2">
+                  <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded-full border border-[#b08831]/65 bg-white/10 px-3 py-1 text-[11px] font-bold tracking-[0.16em] text-[#e2c069] uppercase">
                         Service {activeService.number} / 10
                       </span>
@@ -214,7 +214,7 @@ export function MaintenanceShowcase({
                       </span>
                     </div>
 
-                    <div className="text-right">
+                    <div className="text-left sm:text-right">
                       <span className="block text-[10px] font-bold tracking-[0.16em] text-[#e2c069] uppercase">
                         Transparent CAD Rate
                       </span>
@@ -224,7 +224,7 @@ export function MaintenanceShowcase({
                     </div>
                   </div>
 
-                  <h3 className="mt-5 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
+                  <h3 className="mt-4 font-serif text-[26px] font-bold leading-tight text-white sm:mt-5 sm:text-4xl">
                     {activeService.pricingTitle}
                   </h3>
                   <p className="mt-2 text-xs font-medium text-[#e2c069]">
@@ -268,32 +268,32 @@ export function MaintenanceShowcase({
               </AnimatePresence>
 
               {/* Action Buttons */}
-              <div className="relative mt-8 flex flex-wrap items-center gap-3 border-t border-white/15 pt-6">
+              <div className="relative mt-6 flex flex-wrap items-center gap-2.5 border-t border-white/15 pt-5 sm:mt-8 sm:gap-3 sm:pt-6">
                 <Link
                   href={`/maintenance?service=${encodeURIComponent(activeService.slug)}#book-service`}
-                  className="pm-gold-shimmer inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_28px_rgba(176,136,49,0.38)]"
+                  className="pm-gold-shimmer inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_28px_rgba(176,136,49,0.38)] sm:w-auto sm:px-7"
                 >
-                  <Sparkles className="h-4 w-4" />
-                  Book {activeService.title}
-                  <ArrowRight className="h-4 w-4" />
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="truncate">Book {activeService.title}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
 
                 <a
                   href={phoneHref}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3.5 text-xs font-bold text-white transition hover:border-[#e2c069] hover:text-[#e2c069]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-3 text-xs font-bold text-white transition hover:border-[#e2c069] hover:text-[#e2c069] sm:flex-none sm:px-5 sm:py-3.5"
                 >
-                  <Phone className="h-4 w-4 text-[#e2c069]" />
-                  Call {settings.phone}
+                  <Phone className="h-4 w-4 shrink-0 text-[#e2c069]" />
+                  <span>Call</span>
                 </a>
 
                 <a
                   href="https://wa.me/15197290992"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3.5 text-xs font-bold text-white transition hover:border-[#e2c069] hover:text-[#e2c069]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-3 text-xs font-bold text-white transition hover:border-[#e2c069] hover:text-[#e2c069] sm:flex-none sm:px-5 sm:py-3.5"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#e2c069]" />
-                  WhatsApp
+                  <MessageCircle className="h-4 w-4 shrink-0 text-[#e2c069]" />
+                  <span>WhatsApp</span>
                 </a>
               </div>
             </div>

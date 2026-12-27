@@ -155,11 +155,11 @@ export function HomeClient({
       {/* ====================================================================
           SECTION 1: 70% WHITE ARCHITECTURAL LUXURY HERO + INTERACTIVE 3D STAGE
          ==================================================================== */}
-      <section className="pm-studio-grid relative overflow-hidden bg-gradient-to-b from-white via-[#fafcfa] to-white pt-12 sm:pt-16">
+      <section className="pm-studio-grid relative overflow-x-clip bg-gradient-to-b from-white via-[#fafcfa] to-white pt-8 sm:pt-16">
         {/* Soft Architectural Radial Glows (Pure Luxury, zero clutter) */}
         <div
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[440px] w-[880px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(176,136,49,0.11)_0%,rgba(2,48,22,0.035)_45%,transparent_72%)] blur-2xl"
+          className="pointer-events-none absolute left-1/2 top-0 h-[360px] w-[100vw] max-w-[880px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(176,136,49,0.11)_0%,rgba(2,48,22,0.035)_45%,transparent_72%)] blur-2xl sm:h-[440px]"
         />
 
         <div className="relative mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
@@ -169,9 +169,9 @@ export function HomeClient({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#b08831]/35 bg-[#fbf6e9] px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] text-[#023016] uppercase"
+              className="inline-flex items-center gap-2 rounded-full border border-[#b08831]/35 bg-[#fbf6e9] px-3.5 py-1.5 text-[10px] font-bold tracking-[0.14em] text-[#023016] uppercase sm:px-4 sm:text-[11px] sm:tracking-[0.18em]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#b08831]" />
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#b08831]" />
               {settings.heroEyebrow}
             </motion.div>
 
@@ -179,7 +179,7 @@ export function HomeClient({
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 font-serif text-[42px] font-bold leading-[1.08] tracking-[-0.02em] text-[#023016] sm:text-[56px] lg:text-[68px]"
+              className="mt-4 font-serif text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-[#023016] sm:mt-5 sm:text-[56px] lg:text-[68px]"
             >
               {settings.heroHeadline}{" "}
               <span className="relative inline-block text-[#023016]">
@@ -192,7 +192,7 @@ export function HomeClient({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.14 }}
-              className="mx-auto mt-5 max-w-2xl text-[16.5px] leading-relaxed text-[#43574b] sm:text-[18.5px]"
+              className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[#43574b] sm:mt-5 sm:text-[18.5px]"
             >
               {settings.heroSubheadline}
             </motion.p>
@@ -203,19 +203,19 @@ export function HomeClient({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="mx-auto mt-7 flex max-w-[660px] items-center rounded-2xl border border-[#d6e0d9] bg-white p-1.5 shadow-[0_16px_42px_rgba(2,48,22,0.08)] transition focus-within:border-[#b08831]"
+              className="mx-auto mt-6 flex max-w-[660px] items-center rounded-2xl border border-[#d6e0d9] bg-white p-1.5 shadow-[0_16px_42px_rgba(2,48,22,0.08)] transition focus-within:border-[#b08831] sm:mt-7"
             >
-              <Search className="ml-3.5 h-5 w-5 shrink-0 text-[#b08831]" />
+              <Search className="ml-2.5 h-4 w-4 shrink-0 text-[#b08831] sm:ml-3.5 sm:h-5 sm:w-5" />
               <input
                 type="text"
                 value={heroQuery}
                 onChange={(e) => setHeroQuery(e.target.value)}
-                placeholder="Search make, model or keyword (e.g. Porsche, GLC, Hybrid, AWD)"
-                className="w-full bg-transparent px-3.5 py-3 text-[15px] text-[#023016] placeholder-[#6b7d72] outline-none"
+                placeholder="Search make, model or keyword..."
+                className="min-w-0 flex-1 bg-transparent px-2.5 py-2.5 text-sm text-[#023016] placeholder-[#6b7d72] outline-none sm:px-3.5 sm:py-3 sm:text-[15px]"
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-xl bg-[#023016] px-6 py-3 text-[14.5px] font-bold text-white transition hover:bg-[#064b24]"
+                className="shrink-0 rounded-xl bg-[#023016] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#064b24] sm:px-6 sm:py-3 sm:text-[14.5px]"
               >
                 Search
               </button>
@@ -226,29 +226,29 @@ export function HomeClient({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.26 }}
-              className="mt-4 flex flex-wrap items-center justify-center gap-2"
+              className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5 sm:mt-4 sm:gap-2"
             >
               {HERO_CHIPS.map((chip) => (
                 <Link
                   key={chip.label}
                   href={chip.href}
-                  className="rounded-full border border-[#e1e8e3] bg-white px-4 py-1.5 text-xs font-semibold text-[#023016] transition hover:border-[#b08831] hover:bg-[#fbf6e9]"
+                  className="rounded-full border border-[#e1e8e3] bg-white px-3.5 py-1.5 text-[11.5px] font-semibold text-[#023016] transition hover:border-[#b08831] hover:bg-[#fbf6e9] sm:px-4 sm:text-xs"
                 >
                   {chip.label}
                 </Link>
               ))}
             </motion.div>
 
-            {/* 3 Signature Conversion CTAs (70/20/10 Harmony) */}
+            {/* 3 Signature Conversion CTAs (Balanced Full-Width Stack on Mobile -> Row on Tablet/Desktop) */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.32 }}
-              className="mt-7 flex flex-wrap items-center justify-center gap-3.5"
+              className="mx-auto mt-6 grid w-full max-w-sm grid-cols-1 gap-2.5 sm:mt-7 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-3.5"
             >
               <Link
                 href="/vehicles"
-                className="inline-flex items-center gap-2 rounded-full bg-[#023016] px-8 py-4 text-[15.5px] font-bold text-white shadow-[0_14px_30px_rgba(2,48,22,0.22)] transition hover:-translate-y-0.5 hover:bg-[#064b24]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#023016] px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_14px_30px_rgba(2,48,22,0.22)] transition hover:-translate-y-0.5 hover:bg-[#064b24] sm:px-8 sm:py-4 sm:text-[15.5px]"
               >
                 <span>View Inventory</span>
                 <ArrowRight className="h-4 w-4 text-[#e2c069]" />
@@ -256,7 +256,7 @@ export function HomeClient({
 
               <Link
                 href="/financing"
-                className="pm-gold-shimmer inline-flex items-center gap-2 rounded-full px-8 py-4 text-[15.5px] font-extrabold text-white shadow-[0_14px_32px_rgba(176,136,49,0.36)] transition hover:-translate-y-0.5"
+                className="pm-gold-shimmer inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-extrabold text-white shadow-[0_14px_32px_rgba(176,136,49,0.36)] transition hover:-translate-y-0.5 sm:px-8 sm:py-4 sm:text-[15.5px]"
               >
                 <Sparkles className="h-4 w-4" />
                 <span>Get Pre-Approved</span>
@@ -264,7 +264,7 @@ export function HomeClient({
 
               <Link
                 href="/sell-your-car"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-[#023016] bg-white px-8 py-3.5 text-[15.5px] font-bold text-[#023016] transition hover:-translate-y-0.5 hover:border-[#b08831] hover:bg-[#fbf6e9]"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#023016] bg-white px-7 py-3 text-[15px] font-bold text-[#023016] transition hover:-translate-y-0.5 hover:border-[#b08831] hover:bg-[#fbf6e9] sm:px-8 sm:py-3.5 sm:text-[15.5px]"
               >
                 <span>Sell Your Car</span>
               </Link>
@@ -792,10 +792,10 @@ export function HomeClient({
 
           <Reveal delay={0.14} className="lg:col-span-6">
             <div className="relative">
-              {/* Architectural Gold Corner Accent Frame */}
+              {/* Architectural Gold Corner Accent Frame (desktop/tablet only so mobile never overflows) */}
               <div
                 aria-hidden
-                className="absolute -bottom-3 -right-3 h-full w-full rounded-3xl border-2 border-[#b08831]/40"
+                className="hidden sm:block sm:absolute sm:-bottom-3 sm:-right-3 sm:h-full sm:w-full sm:rounded-3xl sm:border-2 sm:border-[#b08831]/40"
               />
               <div className="relative overflow-hidden rounded-3xl border border-[#e1e8e3] bg-[#f7f9f7] shadow-[0_24px_60px_rgba(2,48,22,0.14)]">
                 <img
@@ -803,14 +803,14 @@ export function HomeClient({
                   alt="Prince Motors Mississauga Dealership Showroom"
                   className="aspect-[16/11] w-full object-cover"
                 />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl border border-white/25 bg-[#023016]/90 px-5 py-3.5 text-white backdrop-blur-md">
+                <div className="border-t border-[#b08831]/40 bg-[#023016] px-4 py-3 text-white sm:absolute sm:bottom-4 sm:left-4 sm:right-4 sm:rounded-2xl sm:border sm:border-white/25 sm:bg-[#023016]/90 sm:px-5 sm:py-3.5 sm:backdrop-blur-md">
                   <div className="flex items-center gap-3">
-                    <ShieldCheck className="h-6 w-6 text-[#e2c069]" />
-                    <div>
-                      <p className="text-xs font-bold tracking-wider text-[#e2c069] uppercase">
+                    <ShieldCheck className="h-5 w-5 shrink-0 text-[#e2c069] sm:h-6 sm:w-6" />
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-bold tracking-wider text-[#e2c069] uppercase sm:text-xs">
                         OMVIC &amp; UCDA Registered
                       </p>
-                      <p className="text-xs text-white/85">
+                      <p className="text-[11.5px] text-white/85 sm:text-xs">
                         Certified Mississauga Showroom • Clean CARFAX Standard
                       </p>
                     </div>

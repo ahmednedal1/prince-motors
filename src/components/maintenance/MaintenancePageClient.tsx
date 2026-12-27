@@ -156,31 +156,31 @@ export function MaintenancePageClient({
   return (
     <div className="bg-white">
       {/* Emerald Luxury Hero Banner */}
-      <section className="pm-emerald-gradient border-b border-[#b08831]/40 py-16 text-white">
+      <section className="pm-emerald-gradient border-b border-[#b08831]/40 py-12 text-white sm:py-16">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#b08831]/55 bg-white/10 px-3.5 py-1 text-[11px] font-bold tracking-[0.18em] text-[#e2c069] uppercase">
-                <Wrench className="h-3.5 w-3.5" />
+            <div className="w-full max-w-2xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#b08831]/55 bg-white/10 px-3 py-1 text-[10.5px] font-bold tracking-[0.16em] text-[#e2c069] uppercase sm:px-3.5 sm:text-[11px]">
+                <Wrench className="h-3.5 w-3.5 shrink-0" />
                 Prince Auto Care • Maintenance Division
               </span>
-              <h1 className="mt-3 font-serif text-4xl font-bold leading-tight sm:text-5xl">
+              <h1 className="mt-3 font-serif text-[34px] font-bold leading-tight sm:text-5xl">
                 Care that keeps you ready.
               </h1>
-              <p className="mt-3 text-[16.5px] leading-relaxed text-white/85">
+              <p className="mt-3 text-[15px] leading-relaxed text-white/85 sm:text-[16.5px]">
                 Explore our complete 10-service workshop catalog with transparent CAD pricing, then book online or message our team directly. Honest advice, precise work, and zero guesswork.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
                 <a
                   href="#book-service"
-                  className="pm-gold-shimmer inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-extrabold text-white shadow-lg"
+                  className="pm-gold-shimmer inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-extrabold text-white shadow-lg sm:px-7"
                 >
                   <Calendar className="h-4 w-4" />
                   Arrange Your Visit
                 </a>
                 <a
                   href={phoneHref}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white hover:border-[#e2c069]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:border-[#e2c069] sm:px-6 sm:py-3.5"
                 >
                   <Phone className="h-4 w-4 text-[#e2c069]" />
                   Call {settings.phone}
@@ -189,7 +189,7 @@ export function MaintenancePageClient({
                   href="https://wa.me/15197290992"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white hover:border-[#e2c069]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:border-[#e2c069] sm:px-6 sm:py-3.5"
                 >
                   <MessageCircle className="h-4 w-4 text-[#e2c069]" />
                   WhatsApp Workshop
@@ -197,7 +197,7 @@ export function MaintenancePageClient({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#b08831]/45 bg-white/10 p-5 backdrop-blur-sm">
+            <div className="w-full rounded-2xl border border-[#b08831]/45 bg-white/10 p-4 backdrop-blur-sm sm:w-auto sm:p-5">
               <div className="flex items-center gap-1 text-[#e2c069]">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-[#e2c069]" />
@@ -244,35 +244,45 @@ export function MaintenancePageClient({
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
           {visibleServices.map((srv) => {
             const isSelected = selectedSlugs.includes(srv.slug);
             return (
               <div
                 key={srv.id}
-                className={`flex flex-col justify-between rounded-3xl border p-6 transition-all ${
+                className={`flex flex-col justify-between overflow-hidden rounded-3xl border p-5 transition-all sm:p-6 ${
                   isSelected
                     ? "border-[#b08831] bg-[#fbf6e9]/45 shadow-[0_16px_42px_rgba(2,48,22,0.08)]"
                     : "border-[#e1e8e3] bg-white hover:border-[#b08831]/65"
                 }`}
               >
                 <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-serif text-xl font-bold text-[#b08831]">
-                          {srv.number}
-                        </span>
-                        <span className="rounded-full bg-[#e9f1ec] px-2.5 py-0.5 text-[10.5px] font-bold text-[#023016] uppercase">
-                          {srv.category}
+                  {/* Mobile-first clean header: full-width title + zero overflowing price badge */}
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="font-serif text-xl font-bold text-[#b08831] tabular-nums">
+                            {srv.number}
+                          </span>
+                          <span className="rounded-full bg-[#e9f1ec] px-2.5 py-0.5 text-[10.5px] font-bold text-[#023016] uppercase">
+                            {srv.category}
+                          </span>
+                        </div>
+
+                        {/* Compact Mobile Rate Pill (fits even 320px screens with zero overflow) */}
+                        <span className="rounded-full border border-[#b08831]/45 bg-[#fbf6e9] px-3 py-1 text-xs font-extrabold text-[#023016] tabular-nums sm:hidden">
+                          {srv.priceDisplay}
                         </span>
                       </div>
-                      <h3 className="mt-2 font-serif text-2xl font-bold text-[#023016]">
+
+                      <h3 className="mt-2.5 font-serif text-[22px] font-bold leading-snug text-[#023016] sm:mt-2 sm:text-2xl">
                         {srv.pricingTitle}
                       </h3>
                     </div>
 
-                    <div className="shrink-0 rounded-2xl border border-[#b08831]/35 bg-white px-4 py-2 text-right">
+                    {/* Desktop / Tablet Boxed Rate Badge */}
+                    <div className="hidden shrink-0 rounded-2xl border border-[#b08831]/35 bg-white px-4 py-2 text-right sm:block">
                       <span className="block text-[9.5px] font-bold tracking-wider text-[#8f6c23] uppercase">
                         {srv.priceType === "hourly"
                           ? "Labour Rate"
@@ -280,7 +290,7 @@ export function MaintenancePageClient({
                             ? "Estimate"
                             : "Fixed Rate"}
                       </span>
-                      <span className="text-lg font-extrabold text-[#023016] tabular-nums">
+                      <span className="whitespace-nowrap text-lg font-extrabold text-[#023016] tabular-nums">
                         {srv.priceDisplay}
                       </span>
                     </div>
@@ -295,14 +305,14 @@ export function MaintenancePageClient({
 
                   <ul className="mt-4 space-y-1.5 border-t border-[#eff3f0] pt-4 text-xs text-[#023016]">
                     {srv.whatToExpect.map((item) => (
-                      <li key={item} className="flex items-center gap-2 font-medium">
-                        <Check className="h-3.5 w-3.5 shrink-0 text-[#b08831]" />
+                      <li key={item} className="flex items-start gap-2 font-medium">
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#b08831]" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <p className="mt-3 flex items-start gap-2 rounded-xl bg-[#f7f9f7] px-3.5 py-2.5 text-[11.5px] text-[#43574b]">
+                  <p className="mt-3 flex items-start gap-2 rounded-xl bg-[#f7f9f7] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[#43574b]">
                     <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#b08831]" />
                     <span>
                       <strong className="text-[#023016]">When to book: </strong>
@@ -311,7 +321,7 @@ export function MaintenancePageClient({
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between gap-3 pt-2">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 pt-2">
                   <button
                     type="button"
                     onClick={() => toggleServiceSelection(srv.slug)}
@@ -326,7 +336,7 @@ export function MaintenancePageClient({
                   <button
                     type="button"
                     onClick={() => selectAndScrollToBook(srv.slug)}
-                    className="text-xs font-bold text-[#023016] underline decoration-[#b08831] underline-offset-4 hover:text-[#b08831]"
+                    className="whitespace-nowrap text-xs font-bold text-[#023016] underline decoration-[#b08831] underline-offset-4 hover:text-[#b08831]"
                   >
                     Book This Service →
                   </button>
@@ -383,7 +393,7 @@ export function MaintenancePageClient({
                 <form onSubmit={handleSubmit} className="mt-6 space-y-5">
                   {/* Multi-Service Selector Chips + Live Estimate */}
                   <div>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <label className="text-xs font-bold text-[#023016] uppercase">
                         Selected Services ({selectedServiceObjects.length})
                       </label>
