@@ -643,7 +643,7 @@ export function HomeClient({
                   Find the right vehicle for you
                 </h3>
                 <p className="mt-3.5 max-w-md text-[15.5px] leading-relaxed text-white/82">
-                  Explore our complete showroom online, compare specs side by side, inspect every vehicle in 3D, or message our specialists for a personalized shortlist.
+                  Explore our complete showroom online, compare specs side by side, browse high-resolution photo galleries, or message our specialists on WhatsApp for a personalized shortlist.
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3.5">

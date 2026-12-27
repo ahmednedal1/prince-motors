@@ -220,7 +220,7 @@ export function VehicleCard({
               href={`/inventory/${vehicle.slug}`}
               className="mt-4 inline-flex w-full items-center justify-between rounded-xl border border-[#e1e8e3] bg-[#f7f9f7] px-3.5 py-2.5 text-xs font-bold text-[#023016] transition group-hover:border-[#023016] group-hover:bg-[#023016] group-hover:text-white"
             >
-              <span>Inspect &amp; 3D View</span>
+              <span>View Vehicle Details</span>
               <ArrowUpRight className="h-4 w-4 text-[#b08831] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#e2c069]" />
             </Link>
           )}

@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
-  Box,
   Calendar,
   Car,
   ChevronDown,
@@ -28,7 +27,6 @@ import {
   Printer,
   Scale,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import type { Vehicle } from "@/types/vehicle";
 import {
@@ -38,7 +36,6 @@ import {
   formatCurrency,
   formatNumber,
 } from "@/lib/dealership";
-import { ShowroomStageWrapper } from "@/components/three/ShowroomStageWrapper";
 import { PaymentCalculator } from "@/components/shared/PaymentCalculator";
 import { VehicleCard } from "@/components/vehicles/VehicleCard";
 import { CarfaxModal } from "@/components/modals/CarfaxModal";
@@ -55,7 +52,6 @@ export function VehicleDetailClient({
 }: VehicleDetailClientProps) {
   const { isSaved, toggleSaved, isCompared, toggleCompare, pushToast } =
     useGarage();
-  const [viewMode, setViewMode] = useState<"photos" | "3d">("photos");
   const [activePhoto, setActivePhoto] = useState(0);
   const [carfaxOpen, setCarfaxOpen] = useState(false);
 
@@ -157,40 +153,18 @@ export function VehicleDetailClient({
       </div>
 
       {/* ====================================================================
-          2-COLUMN UPPER SHOWCASE (Sticky Gallery/3D Left + Emerald Action Sidebar Right)
+          2-COLUMN UPPER SHOWCASE (Sticky Photo Gallery Left + Emerald Action Sidebar Right)
          ==================================================================== */}
       <div className="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* LEFT COLUMN (7 cols): Photo Gallery <-> Interactive 3D Inspect Mode */}
+          {/* LEFT COLUMN (7 cols): High-Resolution Photo Gallery */}
           <div className="lg:col-span-7">
             <div className="lg:sticky lg:top-24">
-              {/* Mode Switcher Bar */}
+              {/* Gallery Header Bar */}
               <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex rounded-full border border-[#e1e8e3] bg-[#f7f9f7] p-1">
-                  <button
-                    type="button"
-                    onClick={() => setViewMode("photos")}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition ${
-                      viewMode === "photos"
-                        ? "bg-[#023016] text-white shadow-xs"
-                        : "text-[#43574b] hover:text-[#023016]"
-                    }`}
-                  >
-                    <ImageIcon className="h-3.5 w-3.5" />
-                    Gallery ({vehicle.images.length})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode("3d")}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition ${
-                      viewMode === "3d"
-                        ? "bg-[#b08831] text-white shadow-xs"
-                        : "text-[#43574b] hover:text-[#023016]"
-                    }`}
-                  >
-                    <Box className="h-3.5 w-3.5" />
-                    Interactive 3D Inspect
-                  </button>
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e1e8e3] bg-[#f7f9f7] px-4 py-1.5 text-xs font-bold text-[#023016]">
+                  <ImageIcon className="h-3.5 w-3.5 text-[#b08831]" />
+                  Photo Gallery ({vehicle.images.length})
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -225,82 +199,65 @@ export function VehicleDetailClient({
                 </div>
               </div>
 
-              {viewMode === "photos" ? (
-                <div>
-                  {/* Main Photo Viewer */}
-                  <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-[#e1e8e3] bg-[#f7f9f7] shadow-[0_18px_45px_rgba(2,48,22,0.08)]">
-                    <img
-                      src={vehicle.images[activePhoto] || vehicle.images[0]}
-                      alt={`${fullTitle} — view ${activePhoto + 1}`}
-                      className="h-full w-full object-cover"
-                    />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setActivePhoto((prev) =>
-                          prev === 0 ? vehicle.images.length - 1 : prev - 1
-                        )
-                      }
-                      aria-label="Previous photo"
-                      className="absolute left-3.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/92 text-[#023016] shadow-md transition hover:bg-[#023016] hover:text-white"
-                    >
-                      <ChevronLeft className="h-5 w-5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setActivePhoto((prev) =>
-                          prev === vehicle.images.length - 1 ? 0 : prev + 1
-                        )
-                      }
-                      aria-label="Next photo"
-                      className="absolute right-3.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/92 text-[#023016] shadow-md transition hover:bg-[#023016] hover:text-white"
-                    >
-                      <ChevronRight className="h-5 w-5" />
-                    </button>
-                    <span className="absolute bottom-3.5 right-3.5 rounded-full bg-[#023016]/88 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
-                      {activePhoto + 1} / {vehicle.images.length}
-                    </span>
-                  </div>
-
-                  {/* Thumbnail Strip */}
-                  <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
-                    {vehicle.images.map((img, i) => (
-                      <button
-                        key={`${img}-${i}`}
-                        type="button"
-                        onClick={() => setActivePhoto(i)}
-                        className={`overflow-hidden rounded-xl border-2 transition ${
-                          activePhoto === i
-                            ? "border-[#b08831] shadow-sm"
-                            : "border-transparent opacity-75 hover:opacity-100"
-                        }`}
-                      >
-                        <img
-                          src={img}
-                          alt={`${fullTitle} thumbnail ${i + 1}`}
-                          className="aspect-[4/3] w-full object-cover"
-                        />
-                      </button>
-                    ))}
-                    <button
-                      type="button"
-                      onClick={() => setViewMode("3d")}
-                      className="flex aspect-[4/3] flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#b08831] bg-[#fbf6e9] text-xs font-bold text-[#023016] transition hover:bg-[#b08831] hover:text-white"
-                    >
-                      <Box className="h-5 w-5" />
-                      <span>Open 3D</span>
-                    </button>
-                  </div>
+              <div>
+                {/* Main Photo Viewer */}
+                <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-[#e1e8e3] bg-[#f7f9f7] shadow-[0_18px_45px_rgba(2,48,22,0.08)]">
+                  <img
+                    src={vehicle.images[activePhoto] || vehicle.images[0]}
+                    alt={`${fullTitle} — view ${activePhoto + 1}`}
+                    className="h-full w-full object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActivePhoto((prev) =>
+                        prev === 0 ? vehicle.images.length - 1 : prev - 1
+                      )
+                    }
+                    aria-label="Previous photo"
+                    className="absolute left-3.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/92 text-[#023016] shadow-md transition hover:bg-[#023016] hover:text-white"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActivePhoto((prev) =>
+                        prev === vehicle.images.length - 1 ? 0 : prev + 1
+                      )
+                    }
+                    aria-label="Next photo"
+                    className="absolute right-3.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/92 text-[#023016] shadow-md transition hover:bg-[#023016] hover:text-white"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                  <span className="absolute bottom-3.5 right-3.5 rounded-full bg-[#023016]/88 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
+                    {activePhoto + 1} / {vehicle.images.length}
+                  </span>
                 </div>
-              ) : (
-                <ShowroomStageWrapper
-                  images={vehicle.images}
-                  vehicleTitle={fullTitle}
-                  heightClass="h-[290px] sm:h-[430px]"
-                  badgeLabel={`3D Studio Inspect • ${fullTitle} (${vehicle.exteriorColor})`}
-                />
-              )}
+
+                {/* Thumbnail Strip */}
+                <div className="mt-3 grid grid-cols-3 gap-3">
+                  {vehicle.images.map((img, i) => (
+                    <button
+                      key={`${img}-${i}`}
+                      type="button"
+                      onClick={() => setActivePhoto(i)}
+                      className={`overflow-hidden rounded-xl border-2 transition ${
+                        activePhoto === i
+                          ? "border-[#b08831] shadow-sm"
+                          : "border-transparent opacity-75 hover:opacity-100"
+                      }`}
+                    >
+                      <img
+                        src={img}
+                        alt={`${fullTitle} thumbnail ${i + 1}`}
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
 
               {/* Share Bar (AutoCity Parity) */}
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e1e8e3] bg-[#f7f9f7] px-4 py-3">
