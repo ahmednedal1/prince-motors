@@ -5,10 +5,10 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUpRight,
   Box,
   Calendar,
   Car,
-  CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -22,16 +22,18 @@ import {
   Heart,
   Image as ImageIcon,
   Mail,
+  MessageCircle,
   Palette,
+  Phone,
   Printer,
   Scale,
-  Send,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import type { Vehicle } from "@/types/vehicle";
 import {
   DEALERSHIP,
+  buildWhatsAppUrl,
   estimateBiWeeklyPayment,
   formatCurrency,
   formatNumber,
@@ -67,17 +69,9 @@ export function VehicleDetailClient({
     "Media / Nav / Comm",
   ]);
 
-  // "Make It Yours" Lead Form state
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [preferredContact, setPreferredContact] = useState("phone");
-  const [comments, setComments] = useState(
-    `I am interested in the ${vehicle.year} ${vehicle.make} ${vehicle.model} (Stock #${vehicle.stockNumber}). Please confirm availability.`
-  );
-  const [submitting, setSubmitting] = useState(false);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
-  const [formError, setFormError] = useState<string | null>(null);
+  // WhatsApp Vehicle Concierge state (zero online reservation forms)
+  const [waIntent, setWaIntent] = useState<string>("Reserve / Check Availability");
+  const [waNote, setWaNote] = useState("");
 
   const fullTitle = `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
   const biWeekly = estimateBiWeeklyPayment(vehicle.price);
@@ -89,6 +83,24 @@ export function VehicleDetailClient({
     vin: vehicle.vin,
     price: String(vehicle.price),
   }).toString();
+
+  const reserveWhatsAppUrl = buildWhatsAppUrl(
+    `Hi Prince Motors, I'm interested in reserving the ${fullTitle} (Stock #${vehicle.stockNumber}, Listed at ${formatCurrency(vehicle.price)}). Is it available?`
+  );
+
+  const testDriveWhatsAppUrl = buildWhatsAppUrl(
+    `Hi Prince Motors, I'd like to book a test drive for the ${fullTitle} (Stock #${vehicle.stockNumber}, ${formatCurrency(vehicle.price)}). When can I come by?`
+  );
+
+  const customConciergeWhatsAppUrl = buildWhatsAppUrl(
+    [
+      `Hi Prince Motors, I'm messaging about the ${fullTitle} (Stock #${vehicle.stockNumber}, ${formatCurrency(vehicle.price)}).`,
+      `Request: ${waIntent}`,
+      waNote.trim() ? `Note: ${waNote.trim()}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n")
+  );
 
   const toggleCategory = (cat: string) => {
     setOpenCategories((prev) =>
@@ -102,45 +114,6 @@ export function VehicleDetailClient({
       pushToast("Vehicle Link Copied", fullTitle);
     } catch {
       pushToast("Link Ready", window.location.href);
-    }
-  };
-
-  const handleLeadSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitting(true);
-    setFormError(null);
-
-    try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "vehicle_inquiry",
-          payload: {
-            vehicleId: vehicle.id,
-            vehicleTitle: fullTitle,
-            vehicleVin: vehicle.vin,
-            vehicleStock: vehicle.stockNumber,
-            fullName,
-            email,
-            phone,
-            preferredContact,
-            comments,
-          },
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || "Unable to send inquiry.");
-      }
-      setSubmittedRef(data.referenceId);
-      pushToast("Concierge Inquiry Sent", `Ref ${data.referenceId}`);
-    } catch (err) {
-      setFormError(
-        err instanceof Error ? err.message : "Something went wrong."
-      );
-    } finally {
-      setSubmitting(false);
     }
   };
 
@@ -413,14 +386,17 @@ export function VehicleDetailClient({
                 </div>
               </div>
 
-              {/* Primary & Stacked Actions (Exact AutoCity flow pre-passing query params!) */}
+              {/* Primary & Stacked Actions — Direct WhatsApp Booking & Reservations */}
               <div className="mt-6 space-y-3">
                 <a
-                  href="#contact-form"
+                  href={reserveWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="pm-gold-shimmer inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-[15.5px] font-extrabold text-white shadow-[0_12px_28px_rgba(176,136,49,0.4)]"
                 >
-                  <Sparkles className="h-4 w-4" />
-                  Make It Yours
+                  <MessageCircle className="h-4 w-4" />
+                  Make It Yours on WhatsApp
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
 
                 <Link
@@ -432,16 +408,18 @@ export function VehicleDetailClient({
                 </Link>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <Link
-                    href={`/test-drive?${prefillParams}`}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-xs font-bold text-white transition hover:border-[#e2c069] hover:bg-white/15 sm:text-sm"
+                  <a
+                    href={testDriveWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-3 text-xs font-bold text-white transition hover:border-[#e2c069] hover:bg-white/15 sm:px-4 sm:text-sm"
                   >
-                    <Calendar className="h-4 w-4 text-[#e2c069]" />
-                    Book Test Drive
-                  </Link>
+                    <Calendar className="h-4 w-4 shrink-0 text-[#e2c069]" />
+                    <span>Book Test Drive</span>
+                  </a>
                   <Link
                     href={`/sell-your-car?tradeFor=${encodeURIComponent(fullTitle)}`}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-xs font-bold text-white transition hover:border-[#e2c069] hover:bg-white/15 sm:text-sm"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-3 text-xs font-bold text-white transition hover:border-[#e2c069] hover:bg-white/15 sm:px-4 sm:text-sm"
                   >
                     Trade-In Value
                   </Link>
@@ -653,129 +631,94 @@ export function VehicleDetailClient({
           </div>
 
           <div className="lg:col-span-6">
-            <div className="h-full rounded-3xl border border-[#e1e8e3] bg-[#f7f9f7] p-6 sm:p-8">
-              <span className="text-[11px] font-bold tracking-[0.18em] text-[#b08831] uppercase">
-                Direct Showroom Inquiry
-              </span>
-              <h2 className="mt-1 font-serif text-3xl font-bold text-[#023016]">
-                Make It Yours
-              </h2>
-              <p className="mt-1.5 text-sm text-[#43574b]">
-                Reserve this {fullTitle}, request a live video walk-around, or confirm same-day availability.
-              </p>
+            <div className="flex h-full flex-col justify-between rounded-3xl border border-[#e1e8e3] bg-[#f7f9f7] p-5 sm:p-8">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] text-[#b08831] uppercase">
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Direct WhatsApp Booking &amp; Reservation
+                </span>
+                <h2 className="mt-1 font-serif text-3xl font-bold text-[#023016]">
+                  Make It Yours on WhatsApp
+                </h2>
+                <p className="mt-1.5 text-sm text-[#43574b]">
+                  No online forms required — pick what you need for this{" "}
+                  <strong className="text-[#023016]">{fullTitle}</strong> and start chatting directly with our Mississauga concierge on WhatsApp.
+                </p>
 
-              {submittedRef ? (
-                <div className="mt-6 rounded-2xl border border-[#b08831]/40 bg-white p-6 text-center shadow-sm">
-                  <CheckCircle2 className="mx-auto h-11 w-11 text-[#023016]" />
-                  <h3 className="mt-3 font-serif text-2xl font-bold text-[#023016]">
-                    Concierge Inquiry Received
-                  </h3>
-                  <p className="mt-2 text-sm text-[#43574b]">
-                    Reference <strong className="text-[#b08831]">{submittedRef}</strong>. A Prince Motors specialist will reach out shortly about your {fullTitle}.
+                {/* Quick Intent Selector */}
+                <div className="mt-6">
+                  <p className="text-xs font-bold text-[#023016] uppercase">
+                    How Can We Help?
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setSubmittedRef(null)}
-                    className="mt-5 rounded-full bg-[#023016] px-6 py-2.5 text-xs font-bold text-white"
-                  >
-                    Send Another Inquiry
-                  </button>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {[
+                      "Reserve / Check Availability",
+                      "Book a Test Drive",
+                      "Request Video Walk-Around",
+                      "Ask About Trade-In",
+                    ].map((intent) => (
+                      <button
+                        key={intent}
+                        type="button"
+                        onClick={() => setWaIntent(intent)}
+                        className={`rounded-full border px-3.5 py-2 text-xs font-bold transition ${
+                          waIntent === intent
+                            ? "border-[#023016] bg-[#023016] text-white"
+                            : "border-[#e1e8e3] bg-white text-[#43574b] hover:border-[#b08831]"
+                        }`}
+                      >
+                        {intent}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              ) : (
-                <form onSubmit={handleLeadSubmit} className="mt-6 space-y-4">
-                  <div>
-                    <label className="block text-xs font-bold text-[#023016] uppercase">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Your full name"
-                      className="mt-1.5 w-full rounded-xl border border-[#e1e8e3] bg-white px-4 py-3 text-sm text-[#023016] outline-none focus:border-[#b08831]"
-                    />
-                  </div>
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label className="block text-xs font-bold text-[#023016] uppercase">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@example.com"
-                        className="mt-1.5 w-full rounded-xl border border-[#e1e8e3] bg-white px-4 py-3 text-sm text-[#023016] outline-none focus:border-[#b08831]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-[#023016] uppercase">
-                        Phone Number *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="(905) 555-0192"
-                        className="mt-1.5 w-full rounded-xl border border-[#e1e8e3] bg-white px-4 py-3 text-sm text-[#023016] outline-none focus:border-[#b08831]"
-                      />
-                    </div>
-                  </div>
+                {/* Vehicle Summary Card */}
+                <div className="mt-5 rounded-2xl border border-[#e1e8e3] bg-white p-4 text-xs text-[#43574b]">
+                  <p className="font-bold text-[#023016]">{fullTitle}</p>
+                  <p className="mt-1">
+                    Stock #{vehicle.stockNumber} • {formatNumber(vehicle.mileage)} km •{" "}
+                    <strong className="text-[#023016]">
+                      {formatCurrency(vehicle.price)} CAD
+                    </strong>
+                  </p>
+                </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-[#023016] uppercase">
-                      Preferred Contact Method
-                    </label>
-                    <div className="mt-1.5 flex gap-2">
-                      {["phone", "text", "email"].map((mode) => (
-                        <button
-                          key={mode}
-                          type="button"
-                          onClick={() => setPreferredContact(mode)}
-                          className={`rounded-full border px-4 py-1.5 text-xs font-bold capitalize transition ${
-                            preferredContact === mode
-                              ? "border-[#023016] bg-[#023016] text-white"
-                              : "border-[#e1e8e3] bg-white text-[#43574b]"
-                          }`}
-                        >
-                          {mode}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                {/* Optional Message Note */}
+                <div className="mt-4">
+                  <label className="block text-xs font-bold text-[#023016] uppercase">
+                    Optional Question or Preferred Day (Included in WhatsApp)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={waNote}
+                    onChange={(e) => setWaNote(e.target.value)}
+                    placeholder="e.g. Can I come see it tomorrow afternoon? Any additional details..."
+                    className="mt-1.5 w-full rounded-xl border border-[#e1e8e3] bg-white px-4 py-3 text-sm text-[#023016] outline-none focus:border-[#b08831]"
+                  />
+                </div>
+              </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-[#023016] uppercase">
-                      Comments / Questions
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={comments}
-                      onChange={(e) => setComments(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-[#e1e8e3] bg-white px-4 py-3 text-sm text-[#023016] outline-none focus:border-[#b08831]"
-                    />
-                  </div>
+              <div className="mt-6 space-y-3">
+                <a
+                  href={customConciergeWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pm-gold-shimmer inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-extrabold text-white shadow-[0_12px_28px_rgba(176,136,49,0.34)]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Continue on WhatsApp ({DEALERSHIP.whatsappDisplay})
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
 
-                  {formError ? (
-                    <p className="rounded-xl bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700">
-                      {formError}
-                    </p>
-                  ) : null}
-
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#023016] px-6 py-4 text-sm font-bold text-white shadow-md transition hover:bg-[#064b24] disabled:opacity-60"
-                  >
-                    <Send className="h-4 w-4 text-[#e2c069]" />
-                    {submitting ? "Sending Inquiry..." : "Submit Vehicle Inquiry"}
-                  </button>
-                </form>
-              )}
+                <a
+                  href={DEALERSHIP.phoneHref}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#023016]/20 bg-white px-6 py-3.5 text-sm font-bold text-[#023016] transition hover:border-[#023016]"
+                >
+                  <Phone className="h-4 w-4 text-[#b08831]" />
+                  Or Call Direct: {DEALERSHIP.phone}
+                </a>
+              </div>
             </div>
           </div>
         </section>

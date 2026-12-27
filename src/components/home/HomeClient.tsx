@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import type { Review, Vehicle } from "@/types/vehicle";
 import type { MaintenanceService } from "@/types/maintenance";
-import { DEALERSHIP } from "@/lib/dealership";
+import { DEALERSHIP, buildWhatsAppUrl } from "@/lib/dealership";
 import { FSeriesCinemaIntro } from "@/components/hero/FSeriesCinemaIntro";
 import { FSeriesModelsShowcase } from "@/components/home/FSeriesModelsShowcase";
 import { MaintenanceShowcase } from "@/components/home/MaintenanceShowcase";
@@ -929,12 +929,16 @@ export function HomeClient({
                   >
                     Contact Us
                   </Link>
-                  <Link
-                    href="/test-drive"
+                  <a
+                    href={buildWhatsAppUrl(
+                      "Hi Prince Motors, I'd like to book a test drive at your Mississauga showroom."
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="rounded-full border border-[#b08831] bg-[#fbf6e9] px-5 py-3 text-sm font-bold text-[#023016] transition hover:bg-[#b08831] hover:text-white"
                   >
-                    Book a Test Drive
-                  </Link>
+                    Book Test Drive on WhatsApp
+                  </a>
                 </div>
               </div>
             </div>

@@ -5,13 +5,11 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
-  Calendar,
   Check,
   Clock,
   MessageCircle,
   Phone,
   ShieldCheck,
-  Sparkles,
   Wrench,
 } from "lucide-react";
 import type {
@@ -19,6 +17,7 @@ import type {
   MaintenanceService,
 } from "@/types/maintenance";
 import { SERVICED_MAKES } from "@/lib/data/maintenance";
+import { buildWhatsAppUrl } from "@/lib/dealership";
 import { useSiteSettings } from "@/components/providers/SiteSettingsProvider";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -57,8 +56,15 @@ export function MaintenanceShowcase({
   );
 
   const phoneHref = `tel:${settings.phone.replace(/[^0-9+]/g, "")}`;
+  const generalMaintenanceWa = buildWhatsAppUrl(
+    "Hi Prince Motors, I'd like to book a maintenance service appointment."
+  );
 
   if (!activeService) return null;
+
+  const activeServiceWa = buildWhatsAppUrl(
+    `Hi Prince Motors, I'd like to book "${activeService.pricingTitle}" (${activeService.priceDisplay}). When is your next available slot?`
+  );
 
   return (
     <section
@@ -90,13 +96,15 @@ export function MaintenanceShowcase({
                 <span>All 10 Services &amp; Pricing</span>
                 <ArrowRight className="h-4 w-4 text-[#b08831]" />
               </Link>
-              <Link
-                href="/maintenance#book-service"
+              <a
+                href={generalMaintenanceWa}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="pm-gold-shimmer inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(176,136,49,0.32)]"
               >
-                <Calendar className="h-4 w-4" />
-                Book Maintenance
-              </Link>
+                <MessageCircle className="h-4 w-4" />
+                Book on WhatsApp
+              </a>
             </div>
           </div>
         </Reveal>
@@ -267,16 +275,18 @@ export function MaintenanceShowcase({
                 </motion.div>
               </AnimatePresence>
 
-              {/* Action Buttons */}
+              {/* Action Buttons — Direct WhatsApp Booking */}
               <div className="relative mt-6 flex flex-wrap items-center gap-2.5 border-t border-white/15 pt-5 sm:mt-8 sm:gap-3 sm:pt-6">
-                <Link
-                  href={`/maintenance?service=${encodeURIComponent(activeService.slug)}#book-service`}
+                <a
+                  href={activeServiceWa}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="pm-gold-shimmer inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_28px_rgba(176,136,49,0.38)] sm:w-auto sm:px-7"
                 >
-                  <Sparkles className="h-4 w-4 shrink-0" />
-                  <span className="truncate">Book {activeService.title}</span>
+                  <MessageCircle className="h-4 w-4 shrink-0" />
+                  <span className="truncate">Book {activeService.title} on WhatsApp</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
-                </Link>
+                </a>
 
                 <a
                   href={phoneHref}
@@ -284,16 +294,6 @@ export function MaintenanceShowcase({
                 >
                   <Phone className="h-4 w-4 shrink-0 text-[#e2c069]" />
                   <span>Call</span>
-                </a>
-
-                <a
-                  href="https://wa.me/15197290992"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-3 text-xs font-bold text-white transition hover:border-[#e2c069] hover:text-[#e2c069] sm:flex-none sm:px-5 sm:py-3.5"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0 text-[#e2c069]" />
-                  <span>WhatsApp</span>
                 </a>
               </div>
             </div>

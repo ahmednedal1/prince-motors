@@ -9,6 +9,9 @@ export const DEALERSHIP = {
   tagline: "Mississauga's Premier Pre-Owned & Luxury Automotive Showroom",
   phone: "905-279-9990",
   phoneHref: "tel:905-279-9990",
+  whatsappNumber: "15197290992",
+  whatsappDisplay: "+1 (519) 729-0992",
+  whatsappBaseUrl: "https://wa.me/15197290992",
   email: "concierge@princemotors.ca",
   emailHref: "mailto:concierge@princemotors.ca",
   addressLine1: "700 Burnhamthorpe Rd W, Unit 2",
@@ -77,6 +80,13 @@ export function formatCurrency(amount: number): string {
 
 export function formatNumber(value: number): string {
   return new Intl.NumberFormat("en-CA").format(Math.round(value));
+}
+
+export function buildWhatsAppUrl(message?: string): string {
+  if (!message || !message.trim()) {
+    return DEALERSHIP.whatsappBaseUrl;
+  }
+  return `${DEALERSHIP.whatsappBaseUrl}?text=${encodeURIComponent(message.trim())}`;
 }
 
 export function calculateFinancingPayment(
